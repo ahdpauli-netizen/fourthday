@@ -4,34 +4,34 @@ Seguidores: 64 · alcance (24 h até ontem): 6 · não seguidores: 1 · visualiz
 
 | Post | Horas | Alcance | Visualiz. | Curtidas | Coment. | Salvos | Compart. |
 |---|---|---|---|---|---|---|---|
-| [Neptune Wide-Field (NIRCam Image)](https://www.instagram.com/p/DgP8xBJEbeH/) | 18 | 6 | 21 | 3 | 0 | 0 | 0 |
-| [A Perseid Below](https://www.instagram.com/p/DgKzO9Ykbdj/) | 66 | 5 | 9 | 1 | 0 | 0 | 0 |
-| [V838 Monocerotis revisited: Space phenomenon imita](https://www.instagram.com/p/DgGziUJFqgO/) | 103 | 12 | 32 | 5 | 1 | 0 | 0 |
-| [Supernova Remnant Cassiopeia A](https://www.instagram.com/p/DgFplQVEYzp/) | 114 | 6 | 18 | 4 | 0 | 0 | 0 |
-| [Grand Spiral NGC 5643](https://www.instagram.com/p/Df97OpCEYdK/) | 186 | 10 | 22 | 3 | 0 | 0 | 0 |
-| [New Hubble view of the Lagoon Nebula](https://www.instagram.com/p/Df4xnCAFhMh/) | 234 | 7 | 10 | 4 | 0 | 0 | 0 |
-| [The Andromeda Galaxy](https://www.instagram.com/p/DfzoExZlGem/) | 282 | 9 | 21 | 4 | 0 | 0 | 0 |
-| [Jupiter and its moons](https://www.instagram.com/p/Dfr7frDoCVV/) | 353 | 13 | 22 | 5 | 0 | 0 | 0 |
-| [Dark Nebula TGU H1674](https://www.instagram.com/p/DfncifeD5UB/) | 395 | 15 | 30 | 3 | 0 | 0 | 0 |
-| [Glowing stellar nurseries*](https://www.instagram.com/p/DfhoXh8m35j/) | 449 | 12 | 25 | 5 | 0 | 0 | 0 |
-| [ALMA explores a Cosmic Jellyfish](https://www.instagram.com/p/DfZ5AlqkfC9/) | 522 | 10 | 15 | 3 | 0 | 0 | 0 |
-| [The Protostars within Lynds 483](https://www.instagram.com/p/DfUwEDxERw8/) | 569 | 12 | 19 | 7 | 0 | 0 | 0 |
-| [Act Fast (Like Gemini!)](https://www.instagram.com/p/DfPmulsEduO/) | 617 | 15 | 24 | 4 | 0 | 0 | 0 |
-| [Hubble Finds the Most Distant Star Ever Seen](https://www.instagram.com/p/DfCugoxG0YD/) | 737 | 14 | 32 | 4 | 0 | 0 | 0 |
-| [Betelgeuse](https://www.instagram.com/p/De9mtOTkYWD/) | 785 | 19 | 36 | 7 | 0 | 0 | 0 |
-| [Firework Nova](https://www.instagram.com/p/De4Z3l7FDkt/) | 834 | 16 | 40 | 6 | 0 | 0 | 0 |
-| [M74: A Grand Design Spiral](https://www.instagram.com/p/De2sAaIj2XY/) | 850 | 15 | 20 | 5 | 0 | 0 | 0 |
-| [Open cluster M50](https://www.instagram.com/p/De11OYjGxS-/) | 858 | 20 | 31 | 7 | 0 | 0 | 0 |
-| [NGC 346 (MIRI image)](https://www.instagram.com/p/De1WLMEES1i/) | 862 | 21 | 32 | 5 | 0 | 0 | 0 |
-| [Galaxy NGC 1097 (Caldwell 67)](https://www.instagram.com/p/De0HNgtFiy_/) | 874 | 32 | 63 | 9 | 1 | 0 | 0 |
-| [Southern Ring Nebula’s Spokes (NIRCam and MIRI Com](https://www.instagram.com/p/DezQR6VICOz/) | 882 | 33 | 56 | 5 | 1 | 0 | 0 |
-| [Wide Field Imager view of the spiral galaxy NGC 36](https://www.instagram.com/p/DeyxYTsoMBx/) | 886 | 36 | 62 | 9 | 1 | 0 | 2 |
-| [Sculptor Galaxy (NGC 253)](https://www.instagram.com/p/DexiagYDtCS/) | 898 | 33 | 65 | 7 | 0 | 0 | 0 |
-| [M16: Pillars of Star Creation](https://www.instagram.com/p/Dewre73FQUp/) | 906 | 48 | 81 | 17 | 3 | 0 | 1 |
-| [Sh2-311 (NGC 2467)](https://www.instagram.com/p/DewMlerkR8-/) | 910 | 35 | 60 | 8 | 1 | 0 | 0 |
-| [Running Chicken Nebula (IC 2944)](https://www.instagram.com/p/Deu9npiiXck/) | 922 | 22 | 33 | 3 | 0 | 0 | 0 |
-| [NGC 604: Giant Stellar Nursery](https://www.instagram.com/p/DeuGsDBlNRL/) | 930 | 22 | 42 | 10 | 0 | 0 | 0 |
-| [Once in a blue comet](https://www.instagram.com/p/DetnymbG5en/) | 934 | 23 | 36 | 9 | 1 | 0 | 0 |
-| [Moving heart of the Crab Nebula](https://www.instagram.com/p/DesY00aD4eM/) | 946 | 21 | 36 | 11 | 0 | 0 | 0 |
+| [Neptune Wide-Field (NIRCam Image)](https://www.instagram.com/p/DgP8xBJEbeH/) | 26 | 6 | 21 | 3 | 0 | 0 | 0 |
+| [A Perseid Below](https://www.instagram.com/p/DgKzO9Ykbdj/) | 74 | 5 | 9 | 1 | 0 | 0 | 0 |
+| [V838 Monocerotis revisited: Space phenomenon imita](https://www.instagram.com/p/DgGziUJFqgO/) | 111 | 12 | 32 | 5 | 1 | 0 | 0 |
+| [Supernova Remnant Cassiopeia A](https://www.instagram.com/p/DgFplQVEYzp/) | 122 | 6 | 18 | 4 | 0 | 0 | 0 |
+| [Grand Spiral NGC 5643](https://www.instagram.com/p/Df97OpCEYdK/) | 194 | 10 | 22 | 3 | 0 | 0 | 0 |
+| [New Hubble view of the Lagoon Nebula](https://www.instagram.com/p/Df4xnCAFhMh/) | 242 | 7 | 10 | 4 | 0 | 0 | 0 |
+| [The Andromeda Galaxy](https://www.instagram.com/p/DfzoExZlGem/) | 290 | 9 | 21 | 4 | 0 | 0 | 0 |
+| [Jupiter and its moons](https://www.instagram.com/p/Dfr7frDoCVV/) | 362 | 13 | 22 | 5 | 0 | 0 | 0 |
+| [Dark Nebula TGU H1674](https://www.instagram.com/p/DfncifeD5UB/) | 403 | 15 | 30 | 3 | 0 | 0 | 0 |
+| [Glowing stellar nurseries*](https://www.instagram.com/p/DfhoXh8m35j/) | 458 | 12 | 25 | 5 | 0 | 0 | 0 |
+| [ALMA explores a Cosmic Jellyfish](https://www.instagram.com/p/DfZ5AlqkfC9/) | 530 | 10 | 15 | 3 | 0 | 0 | 0 |
+| [The Protostars within Lynds 483](https://www.instagram.com/p/DfUwEDxERw8/) | 578 | 12 | 19 | 7 | 0 | 0 | 0 |
+| [Act Fast (Like Gemini!)](https://www.instagram.com/p/DfPmulsEduO/) | 626 | 15 | 24 | 4 | 0 | 0 | 0 |
+| [Hubble Finds the Most Distant Star Ever Seen](https://www.instagram.com/p/DfCugoxG0YD/) | 746 | 14 | 32 | 4 | 0 | 0 | 0 |
+| [Betelgeuse](https://www.instagram.com/p/De9mtOTkYWD/) | 793 | 19 | 36 | 7 | 0 | 0 | 0 |
+| [Firework Nova](https://www.instagram.com/p/De4Z3l7FDkt/) | 842 | 16 | 40 | 6 | 0 | 0 | 0 |
+| [M74: A Grand Design Spiral](https://www.instagram.com/p/De2sAaIj2XY/) | 858 | 15 | 20 | 5 | 0 | 0 | 0 |
+| [Open cluster M50](https://www.instagram.com/p/De11OYjGxS-/) | 866 | 20 | 31 | 7 | 0 | 0 | 0 |
+| [NGC 346 (MIRI image)](https://www.instagram.com/p/De1WLMEES1i/) | 870 | 21 | 32 | 5 | 0 | 0 | 0 |
+| [Galaxy NGC 1097 (Caldwell 67)](https://www.instagram.com/p/De0HNgtFiy_/) | 882 | 32 | 63 | 9 | 1 | 0 | 0 |
+| [Southern Ring Nebula’s Spokes (NIRCam and MIRI Com](https://www.instagram.com/p/DezQR6VICOz/) | 890 | 33 | 56 | 5 | 1 | 0 | 0 |
+| [Wide Field Imager view of the spiral galaxy NGC 36](https://www.instagram.com/p/DeyxYTsoMBx/) | 894 | 36 | 62 | 9 | 1 | 0 | 2 |
+| [Sculptor Galaxy (NGC 253)](https://www.instagram.com/p/DexiagYDtCS/) | 906 | 33 | 65 | 7 | 0 | 0 | 0 |
+| [M16: Pillars of Star Creation](https://www.instagram.com/p/Dewre73FQUp/) | 914 | 48 | 81 | 17 | 3 | 0 | 1 |
+| [Sh2-311 (NGC 2467)](https://www.instagram.com/p/DewMlerkR8-/) | 918 | 35 | 60 | 8 | 1 | 0 | 0 |
+| [Running Chicken Nebula (IC 2944)](https://www.instagram.com/p/Deu9npiiXck/) | 930 | 22 | 33 | 3 | 0 | 0 | 0 |
+| [NGC 604: Giant Stellar Nursery](https://www.instagram.com/p/DeuGsDBlNRL/) | 938 | 22 | 42 | 10 | 0 | 0 | 0 |
+| [Once in a blue comet](https://www.instagram.com/p/DetnymbG5en/) | 942 | 23 | 36 | 9 | 1 | 0 | 0 |
+| [Moving heart of the Crab Nebula](https://www.instagram.com/p/DesY00aD4eM/) | 954 | 21 | 36 | 11 | 0 | 0 | 0 |
 
-Alertas: Os 3 últimos posts (com mais de 24 h) alcançaram 5/12/6 contas, praticamente só os 64 seguidores: o Instagram não está mostrando para quem não segue.
+Alertas: Os 3 últimos posts (com mais de 24 h) alcançaram 6/5/12 contas, praticamente só os 64 seguidores: o Instagram não está mostrando para quem não segue.
