@@ -471,5 +471,14 @@
     "reach_non_follower": 1,
     "total_interactions": 3,
     "views": 21
+  },
+  "2026-11-29": {
+    "accounts_engaged": 3,
+    "followers": 64,
+    "media_count": 61,
+    "reach": 30,
+    "reach_follower": 30,
+    "total_interactions": 3,
+    "views": 47
   }
 }
