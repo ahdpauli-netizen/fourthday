@@ -370,6 +370,13 @@
       "posted_at": "2026-10-14T02:06:02Z",
       "title": "Earth limb views with greenish bands of airglow during STS-99"
     },
+    "nasa:hubble-views-two-galaxies-merging_24071120235_o": {
+      "folder": "posted/20261118162618-nasa-hubble-views-two-galaxies-merging-24071120235-o",
+      "media_id": "18112475950946002",
+      "permalink": "https://www.instagram.com/p/DgXrMdEm-Rv/",
+      "posted_at": "2026-11-30T14:59:29Z",
+      "title": "Two become one"
+    },
     "nasa:iss028e016368": {
       "folder": "posted/20261009135219-nasa-iss028e016368",
       "media_id": "18157126111512244",
@@ -414,9 +421,11 @@
     }
   },
   "rejected": {
+    "apod:2025-07-07": "Orbit diagram of comet 3I/ATLAS, not a photo",
     "apod:2025-11-05": "Too many spiral galaxies in a row (NGC 253, NGC 3621, NGC 1097)",
     "apod:2025-12-02": "Spiral galaxy right after M74",
     "apod:2026-05-16": "third aurora/airglow from orbit in a week; too repetitive",
+    "esahubble:heic1212b": "Pluto moons discovery frame: monochrome blue noise with a black stripe, not a showcase photo",
     "esahubble:heic1704c": "Supernova remnant soon after Crab; small composite",
     "esahubble:opo0224a": "Crab pulsar repeats \"Moving heart of the Crab Nebula\" (posted October)",
     "esahubble:opo0732a": "multi-panel image with text",
@@ -438,8 +447,6 @@
     "noirlab:gemini1209a": "Single-wavelength speckle reconstruction of Pluto/Charon: two blurry false-colour blobs, effectively monochrome",
     "noirlab:noao-arct": "spectrum chart, not a photo",
     "noirlab:noao-n2158jacobstein": "Too many star clusters in a row (M9, Omega Centauri)",
-    "noirlab:noao-rosette": "Rosette already posted (his Seestar photo); source says this image is fuzzy and noisy",
-    "apod:2025-07-07": "Orbit diagram of comet 3I/ATLAS, not a photo",
-    "esahubble:heic1212b": "Pluto moons discovery frame: monochrome blue noise with a black stripe, not a showcase photo"
+    "noirlab:noao-rosette": "Rosette already posted (his Seestar photo); source says this image is fuzzy and noisy"
   }
 }
