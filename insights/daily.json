@@ -489,5 +489,14 @@
     "reach_follower": 9,
     "total_interactions": 0,
     "views": 11
+  },
+  "2026-12-01": {
+    "accounts_engaged": 2,
+    "followers": 64,
+    "media_count": 63,
+    "reach": 5,
+    "reach_follower": 5,
+    "total_interactions": 2,
+    "views": 17
   }
 }
