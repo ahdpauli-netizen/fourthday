@@ -52,8 +52,13 @@ jobs:
           if git show FETCH_HEAD:history.json | python3 -c "import json,sys,datetime as d; z=d.timezone(d.timedelta(hours=-3)); t=d.datetime.now(z).date(); sys.exit(0 if any(v.get('posted_at') and d.datetime.fromisoformat(v['posted_at'].replace('Z','+00:00')).astimezone(z).date()==t for v in json.load(sys.stdin)['posted'].values()) else 1)"; then
             echo "::notice::Already posted today"; echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
-          # GitHub sometimes fires the 12h schedule many hours late; never post in the evening.
-          if [ $hour -ge 15 ]; then echo "::notice::Scheduled run fired too late ($hour h BRT)"; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+          # GitHub sometimes fires the 12h schedule many hours late, even past midnight
+          # (it posted at 22h45 on 2026-11-23 and at 01h47 on Tue 2026-12-01).
+          # Scheduled runs may only post on Mon/Wed/Fri between 11h and 15h Brasilia time.
+          dow=$(TZ=America/Sao_Paulo date +%u)
+          if [ $hour -lt 11 ] || [ $hour -ge 15 ] || ! [[ "$dow" =~ ^[135]$ ]]; then
+            echo "::notice::Scheduled run fired outside the posting window (day $dow, $hour h BRT)"; echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
           for d in $SKIP_DATES $SKIP_SLOTS; do
             if [ "$d" = "$today" ] || [ "$d" = "${today}_$slot" ]; then echo "::notice::No automatic post for $today $slot"; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
           done
