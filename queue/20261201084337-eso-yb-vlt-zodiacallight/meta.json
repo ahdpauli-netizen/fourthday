@@ -1,0 +1,21 @@
+{
+  "key": "eso:yb-vlt-zodiacallight",
+  "source": "ESO",
+  "image_url": "https://cdn.eso.org/images/large/yb-vlt-zodiacallight.jpg",
+  "title": "Zodiacal light at Paranal",
+  "description": "The Moon is rising, with zodiacal light shining on top of it, in the breathtaking framework of ESO’s Very Large Telescope (VLT) observatory on Cerro Paranal. One of the four 8.2-metre VLT Unit Telescopes, along with one of the four 1.8-metre Auxiliary Telescopes, is visible to the right.",
+  "credit": "ESO/Y. Beletsky",
+  "alt_text": "",
+  "distance": "",
+  "name": "Very Large Telescope",
+  "constellation": "",
+  "type": "Photographic",
+  "category": "Paranal, Solar System",
+  "page_url": "https://www.eso.org/public/images/yb-vlt-zodiacallight/",
+  "colourfulness": 12.2,
+  "original_size": [
+    3888,
+    2592
+  ],
+  "prepared_at": "2026-12-01T08:43:37Z"
+}
