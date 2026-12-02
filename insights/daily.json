@@ -500,12 +500,13 @@
     "views": 17
   },
   "2026-12-02": {
-    "accounts_engaged": 2,
+    "accounts_engaged": 3,
     "followers": 64,
     "media_count": 63,
     "reach": 5,
-    "reach_follower": 5,
-    "total_interactions": 2,
-    "views": 17
+    "reach_follower": 4,
+    "reach_non_follower": 1,
+    "total_interactions": 4,
+    "views": 13
   }
 }
