@@ -174,6 +174,13 @@
       "posted_at": "2026-12-01T04:47:38Z",
       "title": "Stellar jet in Sh2-284 (NIRCam image)"
     },
+    "esawebb:weic2605c": {
+      "folder": "posted/20261122000000-esawebb-weic2605c",
+      "media_id": "18231772069331852",
+      "permalink": "https://www.instagram.com/p/Dgc0x0MHKNx/",
+      "posted_at": "2026-12-02T14:59:26Z",
+      "title": "Exposed Cranium Nebula (NIRCam image)"
+    },
     "esawebb:weic2617d": {
       "folder": "posted/20261009134900-esawebb-weic2617d",
       "media_id": "18090640754292742",
@@ -448,13 +455,13 @@
     "esawebb:weic2611a": "Another star cluster right after M9 and Omega Centauri",
     "eso:eso0902c": "NGC 253 is in Adriano's own photo pool (mine/12-ngc253)",
     "nasa:0401554": "Supernova remnant right after the Crab Nebula post (2026-10-19)",
+    "nasa:GSFC_20171208_Archive_e001964": "Event photo of a boy at a telescope, not an astronomical image",
     "nasa:NHQ202207120010": "Photo of a screen at a press event, not an astro photo; Carina also posted by hand 2026-10-29",
     "nasa:PIA21780": "Jupiter again, ESO Jupiter posted 2026-10-16",
     "nasa:PIA25725": "Jupiter again (own Jupiter queued, ESO Jupiter 16/10); CC NC SA processing",
     "noirlab:gemini1209a": "Single-wavelength speckle reconstruction of Pluto/Charon: two blurry false-colour blobs, effectively monochrome",
     "noirlab:noao-arct": "spectrum chart, not a photo",
     "noirlab:noao-n2158jacobstein": "Too many star clusters in a row (M9, Omega Centauri)",
-    "noirlab:noao-rosette": "Rosette already posted (his Seestar photo); source says this image is fuzzy and noisy",
-    "nasa:GSFC_20171208_Archive_e001964": "Event photo of a boy at a telescope, not an astronomical image"
+    "noirlab:noao-rosette": "Rosette already posted (his Seestar photo); source says this image is fuzzy and noisy"
   }
 }
