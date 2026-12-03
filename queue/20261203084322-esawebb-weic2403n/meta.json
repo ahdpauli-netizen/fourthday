@@ -1,0 +1,21 @@
+{
+  "key": "esawebb:weic2403n",
+  "source": "ESA/Webb",
+  "image_url": "https://cdn.esawebb.org/archives/images/large/weic2403n.jpg",
+  "title": "NGC 3627",
+  "description": "shows a face-on barred spiral galaxy anchored by its central region, which has a bright blue central dot. It is surrounded by a bar structure filled with a lighter blue haze of stars, which forms a large, angled oval toward the top. Two large distinct spiral arms appear as arcs that start at the central bar. One starts at left and stretches to the top and another starts at right and extends to the bottom.]",
+  "credit": "NASA, ESA, CSA, STScI, J. Lee (STScI), T. Williams (Oxford), PHANGS Team",
+  "alt_text": "",
+  "distance": "36 million light years",
+  "name": "NGC 3627",
+  "constellation": "Leo",
+  "type": "Observation",
+  "category": "Galaxies, MIRI, NIRCam",
+  "page_url": "https://esawebb.org/images/weic2403n/",
+  "colourfulness": 50.0,
+  "original_size": [
+    1901,
+    3355
+  ],
+  "prepared_at": "2026-12-03T08:43:22Z"
+}
