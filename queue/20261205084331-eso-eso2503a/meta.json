@@ -1,0 +1,21 @@
+{
+  "key": "eso:eso2503a",
+  "source": "ESO",
+  "image_url": "https://cdn.eso.org/images/large/eso2503a.jpg",
+  "title": "The RCW 38 cluster in infrared light",
+  "description": "This is an 80-million-pixel picture of the star cluster RCW 38, located 5500 light-years away in the constellation Vela. RCW 38 is a young cluster containing about 2000 stars, and is bursting with star-forming activity.\nThe picture was taken with ESO’s Visible and Infrared Survey Telescope for Astronomy (VISTA), operating in Chile’s Atacama Desert. It shows a mixture of gas, dust and stars, creating an extravagant, yet spectacular landscape. As VISTA observes infrared light, it is able to peer through most of the dust in this region, which would block our view when observing in visible light. Behind the dust, VISTA is showing young stars within dusty cocoons and cold ‘failed’ stars known as brown dwarfs, thus revealing the secrets within these young stellar nurseries.",
+  "credit": "ESO/VVVX survey",
+  "alt_text": "",
+  "distance": "",
+  "name": "RCW 38",
+  "constellation": "Vela",
+  "type": "Observation",
+  "category": "Nebulae, Star Clusters",
+  "page_url": "https://www.eso.org/public/images/eso2503a/",
+  "colourfulness": 19.1,
+  "original_size": [
+    10781,
+    7390
+  ],
+  "prepared_at": "2026-12-05T08:43:31Z"
+}
