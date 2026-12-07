@@ -49,6 +49,13 @@
       "posted_at": "2026-11-04T15:12:56Z",
       "title": "The Protostars within Lynds 483"
     },
+    "apod:2025-04-27": {
+      "folder": "posted/20261124084238-apod-2025-04-27",
+      "media_id": "17906697186377251",
+      "permalink": "https://www.instagram.com/p/DgpsxDElEhz/",
+      "posted_at": "2026-12-07T14:59:32Z",
+      "title": "IC 418: The Spirograph Nebula"
+    },
     "apod:2025-06-29": {
       "folder": "posted/20261018074127-apod-2025-06-29",
       "media_id": "18247284070314596",
@@ -458,6 +465,7 @@
     "esawebb:weic2315d": "Orion Nebula again, own M42 posted 2026-10-11",
     "esawebb:weic2332b": "Uranus again, posted a Webb Uranus on 2026-10-11",
     "esawebb:weic2413a": "Deep field too similar to the Earendel field queued the same day",
+    "esawebb:weic2419b": "blurry NIRSpec data mosaic with jagged edges, not a real photo (2026-12-05)",
     "esawebb:weic2602a": "Uranus again, too soon after Webb Uranus posted 2026-10-11",
     "esawebb:weic2611a": "Another star cluster right after M9 and Omega Centauri",
     "eso:eso0902c": "NGC 253 is in Adriano's own photo pool (mine/12-ngc253)",
@@ -469,7 +477,6 @@
     "noirlab:gemini1209a": "Single-wavelength speckle reconstruction of Pluto/Charon: two blurry false-colour blobs, effectively monochrome",
     "noirlab:noao-arct": "spectrum chart, not a photo",
     "noirlab:noao-n2158jacobstein": "Too many star clusters in a row (M9, Omega Centauri)",
-    "noirlab:noao-rosette": "Rosette already posted (his Seestar photo); source says this image is fuzzy and noisy",
-    "esawebb:weic2419b": "blurry NIRSpec data mosaic with jagged edges, not a real photo (2026-12-05)"
+    "noirlab:noao-rosette": "Rosette already posted (his Seestar photo); source says this image is fuzzy and noisy"
   }
 }
