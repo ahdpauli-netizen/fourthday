@@ -553,5 +553,15 @@
     "reach": 0,
     "total_interactions": 0,
     "views": 0
+  },
+  "2026-12-08": {
+    "accounts_engaged": 3,
+    "followers": 64,
+    "media_count": 66,
+    "reach": 6,
+    "reach_follower": 5,
+    "reach_non_follower": 1,
+    "total_interactions": 3,
+    "views": 12
   }
 }
