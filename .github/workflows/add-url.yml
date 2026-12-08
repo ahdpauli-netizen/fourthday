@@ -1,0 +1,58 @@
+# Manual helper: queue a hand-picked image from a direct URL (new releases not yet in the NASA Image Library).
+name: Add post from URL
+
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "Queue folder name (timestamp prefix sets the order)"
+        required: true
+      key:
+        description: "History key, e.g. roman:carina-cosmic-cliffs"
+        required: true
+      url:
+        description: "Direct image URL"
+        required: true
+      title:
+        required: true
+      credit:
+        required: true
+      source:
+        default: "NASA"
+      page:
+        description: "Page URL"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fourthday-repo
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    env:
+      FOLDER: ${{ github.event.inputs.folder }}
+      KEY: ${{ github.event.inputs.key }}
+      URL: ${{ github.event.inputs.url }}
+      TITLE: ${{ github.event.inputs.title }}
+      CREDIT: ${{ github.event.inputs.credit }}
+      SOURCE: ${{ github.event.inputs.source }}
+      PAGE: ${{ github.event.inputs.page }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python fourthday.py add-url "$FOLDER" "$KEY" "$URL" "$TITLE" "$CREDIT" "$SOURCE" "$PAGE"
+      - name: Save to the repository
+        run: |
+          git config user.name "fourthday-bot"
+          git config user.email "fourthday-bot@users.noreply.github.com"
+          git add -A queue
+          git commit -m "Queue hand-picked post"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -516,6 +516,20 @@ def cmd_add_nasa(args):
     (d / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
 
 
+def cmd_add_url(args):
+    """Queue a hand-picked image from a direct URL (e.g. a new NASA release not in the Image Library)."""
+    d = QUEUE / args.folder
+    d.mkdir(parents=True, exist_ok=False)
+    im = download_image(args.url)
+    save_jpeg(smart_crop(im), d / "image.jpg")
+    meta = {"key": args.key, "source": args.source, "image_url": args.url, "title": args.title,
+            "credit": args.credit, "page_url": args.page, "original_size": list(im.size),
+            "colourfulness": round(colourfulness(im), 1),
+            "prepared_at": dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds") + "Z"}
+    (d / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
+    log("  %s %s" % (args.key, im.size))
+
+
 def cmd_selftest(args):
     """Find one usable image per source and report, without touching the queue."""
     ok = 0
@@ -844,9 +858,12 @@ def main():
     pa.add_argument("ids", nargs="+", help="NASA Image Library ids, one per slide (videos allowed after the 1st)")
     pa.add_argument("--start", type=float, default=0.0, help="video: start second")
     pa.add_argument("--duration", type=float, default=59.0, help="video: length in seconds (max 59)")
+    pu = sub.add_parser("add-url")
+    for a in ("folder", "key", "url", "title", "credit", "source", "page"):
+        pu.add_argument(a)
     args = p.parse_args()
     {"prepare": cmd_prepare, "selftest": cmd_selftest, "carousel": cmd_carousel, "publish": cmd_publish,
-     "refresh-token": cmd_refresh, "check-token": cmd_check, "insights": cmd_insights, "add-nasa": cmd_add_nasa, "recent": cmd_recent}[args.cmd](args)
+     "refresh-token": cmd_refresh, "check-token": cmd_check, "insights": cmd_insights, "add-nasa": cmd_add_nasa, "add-url": cmd_add_url, "recent": cmd_recent}[args.cmd](args)
 
 
 if __name__ == "__main__":
