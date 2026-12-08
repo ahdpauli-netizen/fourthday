@@ -517,17 +517,34 @@ def cmd_add_nasa(args):
 
 
 def cmd_add_url(args):
-    """Queue a hand-picked image from a direct URL (e.g. a new NASA release not in the Image Library)."""
+    """Queue a hand-picked image from a direct URL (e.g. a new NASA release not in the Image Library).
+    Several space-separated URLs make a carousel; if the folder already exists, they are appended as
+    extra slides (image-2.jpg, image-3.jpg ...) and the existing image.jpg/caption are kept."""
     d = QUEUE / args.folder
-    d.mkdir(parents=True, exist_ok=False)
-    im = download_image(args.url)
+    urls = args.url.split()
+    if d.exists():
+        n = 1 + len([p for p in d.glob("image-[0-9]*")])
+        meta = json.loads((d / "meta.json").read_text())
+        for u in urls:
+            n += 1
+            im = download_image(u)
+            save_jpeg(smart_crop(im), d / ("image-%d.jpg" % n))
+            meta.setdefault("slides", []).append({"image_url": u, "original_size": list(im.size)})
+            log("  slide %d: %s %s" % (n, u, im.size))
+        (d / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
+        return
+    d.mkdir(parents=True)
+    im = download_image(urls[0])
     save_jpeg(smart_crop(im), d / "image.jpg")
-    meta = {"key": args.key, "source": args.source, "image_url": args.url, "title": args.title,
+    meta = {"key": args.key, "source": args.source, "image_url": urls[0], "title": args.title,
             "credit": args.credit, "page_url": args.page, "original_size": list(im.size),
             "colourfulness": round(colourfulness(im), 1),
             "prepared_at": dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds") + "Z"}
     (d / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
     log("  %s %s" % (args.key, im.size))
+    if len(urls) > 1:
+        args.url = " ".join(urls[1:])
+        cmd_add_url(args)
 
 
 def cmd_selftest(args):
