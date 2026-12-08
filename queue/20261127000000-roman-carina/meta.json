@@ -10,5 +10,42 @@
     2157
   ],
   "colourfulness": 43.9,
-  "prepared_at": "2026-12-08T14:57:11Z"
+  "prepared_at": "2026-12-08T14:57:11Z",
+  "slides": [
+    {
+      "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M912197P56F57W76FA1F75HH.jpg?w=3000&h=3000&fit=clip",
+      "original_size": [
+        2869,
+        3000
+      ]
+    },
+    {
+      "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M91239P2E7R443PXVB8R7Y3H.jpg?w=3000&h=3000&fit=clip",
+      "original_size": [
+        2712,
+        3000
+      ]
+    },
+    {
+      "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M8QASRQ19V6D7AZ4B0ME18WQ.jpg?w=3000&h=3000&fit=clip",
+      "original_size": [
+        3000,
+        1688
+      ]
+    },
+    {
+      "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M8W9PMW9TZHR30WK044XPPQ3.jpg?w=3000&h=3000&fit=clip",
+      "original_size": [
+        3000,
+        1688
+      ]
+    },
+    {
+      "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M9156ZBWMDGWC0AP3K21FE14.jpg?w=3000&h=3000&fit=clip",
+      "original_size": [
+        3000,
+        1688
+      ]
+    }
+  ]
 }
