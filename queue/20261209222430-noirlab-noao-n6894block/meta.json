@@ -1,0 +1,21 @@
+{
+  "key": "noirlab:noao-n6894block",
+  "source": "NOIRLab",
+  "image_url": "https://noirlab.edu/public/media/archives/images/large/noao-n6894block.jpg",
+  "title": "NGC 6894",
+  "description": "is a seemingly typical planetary nebula. It has a diffuse spherical outer shell with a more convoluted inner structure. The overall pinkish color to this nebula may be due to the reddening of light caused by intervening clouds of gas and dust in this direction. This nebula also has a unique attribute: in deep images (not shown here) this nebula may be interacting with the local interstellar medium (latent galactic gas clouds). Notice that the top left quadrant of the nebula has an oval bright area. This could be a symptom of this interaction. Furthermore, these deep images reveal that the gas released from this nebula has aligned itself with the local magnetic field of the galaxy. These observations help to probe the nature of our galaxy 4000 light years away!\n\nThis image was taken as part of Advanced Observing Program (AOP) program at Kitt Peak Visitor Center during 2014.",
+  "credit": "KPNO/NOIRLab/NSF/AURA/Dale Niksch/Adam Block",
+  "alt_text": "",
+  "distance": "",
+  "name": "NGC 6894",
+  "constellation": "Cygnus",
+  "type": "Observation",
+  "category": "Nebulae",
+  "page_url": "https://noirlab.edu/public/images/noao-n6894block/",
+  "colourfulness": 25.8,
+  "original_size": [
+    1318,
+    1318
+  ],
+  "prepared_at": "2026-12-09T22:24:30Z"
+}
