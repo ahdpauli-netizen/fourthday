@@ -9,17 +9,19 @@ on:
         type: boolean
         default: true
       format:
-        description: "auto = by weekday (Mon/Wed/Fri video, Tue carousel, Thu image); or video, carousel, static, any"
+        description: "auto = by time of day (before 16h BRT a Reel, after 16h a carousel); or video, carousel, static, any"
         default: "auto"
-  # Monday to Friday at 12h00 Brasília (15:00 UTC) (Adriano, 2026-12-14;
-  # replaces Mon/Wed/Fri). Mon/Wed/Fri = video (Reel), Tue = carousel, Thu = single image.
+  # Adriano, 2026-12-14 (evening plan): a Reel Monday to Friday at 12h00 Brasília (15:00 UTC)
+  # and a carousel on Monday, Wednesday and Friday at 18h00 Brasília (21:00 UTC).
   # GitHub starts scheduled runs 10-20 min late, so each cron fires 35 min
   # early and the "Wait for posting time" step sleeps until the exact time.
   schedule:
     - cron: "25 14 * * 1-5"
-    # Backup: GitHub sometimes drops a scheduled run (it did on 2026-10-26).
-    # This one posts only if nothing was posted today yet.
+    - cron: "25 20 * * 1,3,5"
+    # Backups: GitHub sometimes drops a scheduled run (it did on 2026-10-26).
+    # They post only if nothing was posted in that slot today yet.
     - cron: "5 15 * * 1-5"
+    - cron: "5 21 * * 1,3,5"
 
 permissions:
   contents: write
@@ -38,7 +40,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       # Days with no scheduled posts left (Brasília dates), and single slots
-      # Adriano posts by hand (date_slot, slot = 0730 / 1200 / 2000).
+      # Adriano posts by hand (date_slot, slot = 1200 / 1800).
       - name: Skip listed days and slots
         id: gate
         if: github.event_name == 'schedule'
@@ -48,19 +50,23 @@ jobs:
         run: |
           today=$(TZ=America/Sao_Paulo date +%F)
           hour=$(TZ=America/Sao_Paulo date +%-H)
-          if [ $hour -lt 9 ]; then slot=0730; elif [ $hour -lt 15 ]; then slot=1200; else slot=2000; fi
+          dow=$(TZ=America/Sao_Paulo date +%u)
+          if [ $hour -lt 16 ]; then slot=1200; else slot=1800; fi
           # Read history.json from the latest main, not from the commit that fired this run.
           git fetch -q origin "${GITHUB_REF_NAME}"
-          # Compare Brasília dates: a late run after 21h BRT is already the next UTC day (it posted twice on 2026-11-23).
-          if git show FETCH_HEAD:history.json | python3 -c "import json,sys,datetime as d; z=d.timezone(d.timedelta(hours=-3)); t=d.datetime.now(z).date(); sys.exit(0 if any(v.get('posted_at') and d.datetime.fromisoformat(v['posted_at'].replace('Z','+00:00')).astimezone(z).date()==t for v in json.load(sys.stdin)['posted'].values()) else 1)"; then
-            echo "::notice::Already posted today"; echo "skip=true" >> "$GITHUB_OUTPUT"
+          # One post per slot per Brasília day (12h slot = before 16h, 18h slot = from 16h).
+          # Brasília dates: a late run after 21h BRT is already the next UTC day (it posted twice on 2026-11-23).
+          if git show FETCH_HEAD:history.json | SLOT=$slot python3 -c "import json,os,sys,datetime as d; z=d.timezone(d.timedelta(hours=-3)); n=d.datetime.now(z); late=os.environ['SLOT']=='1800'; ts=[d.datetime.fromisoformat(v['posted_at'].replace('Z','+00:00')).astimezone(z) for v in json.load(sys.stdin)['posted'].values() if v.get('posted_at')]; sys.exit(0 if any(t.date()==n.date() and (t.hour>=16)==late for t in ts) else 1)"; then
+            echo "::notice::Already posted in the $slot slot today"; echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
-          # GitHub sometimes fires the 12h schedule many hours late, even past midnight
+          # GitHub sometimes fires schedules many hours late, even past midnight
           # (it posted at 22h45 on 2026-11-23 and at 01h47 on Tue 2026-12-01).
-          # Scheduled runs may only post Monday to Friday between 11h and 15h Brasilia time.
-          dow=$(TZ=America/Sao_Paulo date +%u)
-          if [ $hour -lt 11 ] || [ $hour -ge 15 ] || ! [[ "$dow" =~ ^[1-5]$ ]]; then
-            echo "::notice::Scheduled run fired outside the posting window (day $dow, $hour h BRT)"; echo "skip=true" >> "$GITHUB_OUTPUT"
+          # Scheduled runs may only post Mon-Fri 11h-15h (Reel) and Mon/Wed/Fri 17h-21h (carousel) Brasília time.
+          ok=false
+          if [[ "$dow" =~ ^[1-5]$ ]] && [ $hour -ge 11 ] && [ $hour -lt 15 ]; then ok=true; fi
+          if [[ "$dow" =~ ^[135]$ ]] && [ $hour -ge 17 ] && [ $hour -lt 21 ]; then ok=true; fi
+          if [ $ok != true ]; then
+            echo "::notice::Scheduled run fired outside the posting windows (day $dow, $hour h BRT)"; echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
           for d in $SKIP_DATES $SKIP_SLOTS; do
             if [ "$d" = "$today" ] || [ "$d" = "${today}_$slot" ]; then echo "::notice::No automatic post for $today $slot"; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
@@ -69,7 +75,7 @@ jobs:
         if: github.event_name == 'schedule' && steps.gate.outputs.skip != 'true'
         run: |
           now=$(date -u +%s)
-          for hm in 10:30 15:00 23:00; do
+          for hm in 15:00 21:00; do
             t=$(date -u -d "today $hm" +%s)
             wait=$((t - now))
             if [ $wait -gt 0 ] && [ $wait -le 3600 ]; then

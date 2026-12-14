@@ -90,6 +90,13 @@
       "posted_at": "2026-10-23T23:00:15Z",
       "title": "M74: A Grand Design Spiral"
     },
+    "carousel:2026-12-15-viagem": {
+      "folder": "posted/20261214000000-carrossel-viagem",
+      "media_id": "17868254196692576",
+      "permalink": "https://www.instagram.com/p/Dg8XqD2CV2c/",
+      "posted_at": "2026-12-14T21:00:39Z",
+      "title": "Carrossel: do Sol ao universo distante"
+    },
     "esahubble:heic0405a": {
       "folder": "posted/20261112084124-esahubble-heic0405a",
       "media_id": "18177234745394904",
@@ -481,6 +488,7 @@
     "apod:2025-11-05": "Too many spiral galaxies in a row (NGC 253, NGC 3621, NGC 1097)",
     "apod:2025-12-02": "Spiral galaxy right after M74",
     "apod:2026-05-16": "third aurora/airglow from orbit in a week; too repetitive",
+    "apod:2026-06-06": "used as a slide in carousel:2026-12-15-viagem",
     "esahubble:heic1212b": "Pluto moons discovery frame: monochrome blue noise with a black stripe, not a showcase photo",
     "esahubble:heic1704c": "Supernova remnant soon after Crab; small composite",
     "esahubble:heic2105b": "wide DSS field; crop misses AG Carinae, and Carina posted 12/8 (2026-12-12)",
@@ -493,25 +501,24 @@
     "esawebb:weic2207b": "Southern Ring already queued (southernring3)",
     "esawebb:weic2315d": "Orion Nebula again, own M42 posted 2026-10-11",
     "esawebb:weic2332b": "Uranus again, posted a Webb Uranus on 2026-10-11",
+    "esawebb:weic2403n": "used as a slide in carousel:2026-12-15-viagem",
     "esawebb:weic2413a": "Deep field too similar to the Earendel field queued the same day",
     "esawebb:weic2419b": "blurry NIRSpec data mosaic with jagged edges, not a real photo (2026-12-05)",
     "esawebb:weic2602a": "Uranus again, too soon after Webb Uranus posted 2026-10-11",
     "esawebb:weic2611a": "Another star cluster right after M9 and Omega Centauri",
     "eso:eso0902c": "NGC 253 is in Adriano's own photo pool (mine/12-ngc253)",
+    "eso:eso0940a": "used as a slide in carousel:2026-12-15-viagem",
     "nasa:0401554": "Supernova remnant right after the Crab Nebula post (2026-10-19)",
     "nasa:GSFC_20171208_Archive_e001964": "Event photo of a boy at a telescope, not an astronomical image",
     "nasa:NHQ202207120010": "Photo of a screen at a press event, not an astro photo; Carina also posted by hand 2026-10-29",
+    "nasa:PIA20063": "used as a slide in carousel:2026-12-15-viagem",
     "nasa:PIA21780": "Jupiter again, ESO Jupiter posted 2026-10-16",
     "nasa:PIA25725": "Jupiter again (own Jupiter queued, ESO Jupiter 16/10); CC NC SA processing",
     "noirlab:gemini1209a": "Single-wavelength speckle reconstruction of Pluto/Charon: two blurry false-colour blobs, effectively monochrome",
+    "noirlab:noao-04744": "used as a slide in carousel:2026-12-15-viagem",
     "noirlab:noao-arct": "spectrum chart, not a photo",
     "noirlab:noao-n2158jacobstein": "Too many star clusters in a row (M9, Omega Centauri)",
-    "noirlab:noao-rosette": "Rosette already posted (his Seestar photo); source says this image is fuzzy and noisy",
-    "noirlab:noao-04744": "used as a slide in carousel:2026-12-15-viagem",
-    "apod:2026-06-06": "used as a slide in carousel:2026-12-15-viagem",
     "noirlab:noao-n6894block": "used as a slide in carousel:2026-12-15-viagem",
-    "eso:eso0940a": "used as a slide in carousel:2026-12-15-viagem",
-    "esawebb:weic2403n": "used as a slide in carousel:2026-12-15-viagem",
-    "nasa:PIA20063": "used as a slide in carousel:2026-12-15-viagem"
+    "noirlab:noao-rosette": "Rosette already posted (his Seestar photo); source says this image is fuzzy and noisy"
   }
 }
