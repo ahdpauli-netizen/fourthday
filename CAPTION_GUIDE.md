@@ -3,6 +3,29 @@
 Every queued image (`queue/<folder>/`) needs a `caption.txt` before it can be posted.
 `meta.json` beside it has the source title, description, credit and link.
 
+## Growth rules (2026-12-14) — THESE WIN over everything below, including the weekly plan
+
+Reach was ~5 accounts per post (followers only). What reached non-followers: news (Roman first images, 158)
+and Adriano's own Seestar video (331). So every post now opens with a hook and follows Instagram's 2026 rules:
+
+1. **Hook first (gancho, 3 seconds).** Caption line 1 = one hook sentence (≤ 12 words), then a blank line,
+   then the 🔭 line. The EN part starts with the same hook in English right after "🇺🇸 ".
+   Use one trigger: mystery ("Este planeta passa 42 anos seguidos no escuro."), disruption (contradicts what
+   people think), scale/number that shocks, or reward. Never open with the object's catalogue name, a greeting,
+   or "Hoje…". The hook must be true and backed by the caption (no clickbait, no ages, rule below still holds).
+2. **Reels:** scene 1 of `roteiro.json` = the hook text, `"dur": 3.5`, with zoom motion; scene 2 names the
+   object. The renderer adds an original ambient soundtrack by itself (no `--mute`). Reels go out as Trial
+   Reels (non-followers first) while `TRIAL_REELS: "1"` in post.yml.
+3. **Exactly 5 hashtags** (Instagram limit since Dec 2025; the publisher drops any extra): 2–3 specific topic
+   tags (object, telescope), 1 broad PT tag (#astronomia or #astrofotografia), and #fourthday. No #reels, no
+   #space-type mega tags.
+4. **Keywords > hashtags:** say the searchable words plainly in the first lines (object name, "James Webb",
+   "nebulosa", "galáxia", "astrofotografia").
+5. **Carousel slide 1** carries the hook as large text when possible; caption line 1 ends with "Deslize ➡️".
+6. **Originality:** Instagram does not recommend accounts that mostly repost others' images. Prefer Adriano's
+   own Seestar photos and anything he films; agency images need our own edit (Reel with motion/text, carousel
+   with our explanation), never a bare repost.
+
 ## Weekly plan and caption format (Adriano, 2026-12-14) — THIS WINS over everything below
 
 **Plan (Adriano, 2026-12-14 evening): a Reel Monday to Friday at 12h, a carousel Mon/Wed/Fri at 18h (Brasília).**
@@ -33,7 +56,7 @@ No opening reflection line, no 🙏 application, no explaining what the verse me
 
 📖 "<verse in English>" <Ref>
 
-#hashtags (15–20)
+#hashtags (exactly 5, see Growth rules)
 ```
 Carousel: the description and curiosity cover the theme; list the slides in one short line ("➡️ Deslize: …").
 Video: same caption; `roteiro.json` scenes are short factual phrases (one per scene, PT), 3–4 photo scenes of the same image (zoom/focus/callout) and a final `card` with the verse text and `"sub": "<Ref> · @fourthday_"`. Image path in the roteiro is `"img": "image.jpg"`, `"grade": "leve"`. Keep ~18 s.
@@ -150,7 +173,7 @@ Add #seestar #seestars50 #astrofotografiaamadora #amateurastronomy to the hashta
 - Credit exactly as the source gives it. Always credit ESA, ESO and NOIRLab in full (e.g. "ESA/Webb, NASA & CSA, …"). NASA images: "NASA" plus the named centre or photographer.
 - Read the whole description for extra credit lines (e.g. "Processing: …", "CC-BY …") and include them.
 - When the image is the Sun or the Moon, Gn 1:16 ("os dois grandes luzeiros") fits especially well as the principle verse.
-- Short (see 2026-10-28 rules); never over 2,200 characters, and 15–20 hashtags (Instagram limit is 30).
+- Short (see 2026-10-28 rules); never over 2,200 characters, and exactly 5 hashtags (Instagram limit since Dec 2025).
 - No links (they are not clickable in Instagram captions).
 - Vary the opening sentence, the 🙏 verse and the hashtag set from post to post (keep a few fixed tags like #fourthday #quartodia, rotate the rest) so captions never read as a template.
 - Before writing a caption, check the subject against recent posts (history.json titles and the queue). If the same object or the same kind of scene (e.g. aurora from orbit) was posted in the last ~2 weeks, reject it (history.json "rejected") and run Prepare images again with a `source` input so no extra own photo is added.
