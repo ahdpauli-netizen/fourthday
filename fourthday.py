@@ -691,6 +691,10 @@ def cmd_publish(args):
             brt = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3)))
             want = slot_format(brt)
         match = [i for i in items if item_format(i) == want]
+        if want == "carousel":
+            # Adriano, 2026-12-14: his own photos also rotate as single filtered images in the 18h slot.
+            match = [i for i in items if item_format(i) == "carousel" or (item_format(i) == "static"
+                     and json.loads((i / "meta.json").read_text()).get("own_photo"))]
         if match:
             d = match[0]
         else:
