@@ -5,11 +5,13 @@ Every queued image (`queue/<folder>/`) needs a `caption.txt` before it can be po
 
 ## Weekly plan and caption format (Adriano, 2026-12-14) — THIS WINS over everything below
 
-**Posts Monday to Friday at 12h Brasília.** The publisher picks today's format by weekday:
-- **Mon, Wed, Fri: video (Reel)**: a queue folder with `roteiro.json`; the "Render videos" workflow turns it into `video.mp4` (tools/estilo_webb.py, 1080x1920, @nasawebb style).
-- **Tue: carousel of about 6 images**: one folder with `image.jpg` + `image-2.jpg` … `image-6.jpg`, one theme.
-- **Thu: single image**: `image.jpg` only.
-If today's format is missing, a single image is posted instead (never skip a day).
+**Plan (Adriano, 2026-12-14 evening): a Reel Monday to Friday at 12h, a carousel Mon/Wed/Fri at 18h (Brasília).**
+The publisher picks by time of day: before 16h the oldest captioned folder with `video.mp4`, after 16h the oldest with `image-2.jpg`…
+- **Reel**: a queue folder with `roteiro.json`; the "Render videos" workflow turns it into `video.mp4` (tools/estilo_webb.py, 1080x1920, @nasawebb style).
+- **Carousel**: one folder with `image.jpg` + `image-2.jpg` … `image-6.jpg`, one theme.
+- **Mostly Adriano's own Seestar photos, as variations** (new crop, filter, theme and caption each time): originals in
+  /mnt/project-files/fourthday/minhas-fotos/selecionadas/; tools/seestar_slide.py (4:5 slides) and tools/seestar_stretch.py (Reel sources).
+A single image is only a fallback when no Reel is ready at 12h.
 
 **Caption = science, curiosity, ONE Bible verse with no explanation, then English.**
 No opening reflection line, no 🙏 application, no explaining what the verse means. The verse must relate to the image (light, stars, heavens, fire, creation, seeing, darkness and light, etc.) and stand on its own. Whole Bible, varied books; no repeat of a verse within ~2 weeks (`git log --all -S"<ref>"`).
