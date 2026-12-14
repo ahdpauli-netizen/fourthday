@@ -279,6 +279,13 @@
       "posted_at": "2026-12-04T14:59:28Z",
       "title": "Full Moon turns red"
     },
+    "eso:yb-vlt-zodiacallight": {
+      "folder": "posted/20261201084337-eso-yb-vlt-zodiacallight",
+      "media_id": "17991332646085816",
+      "permalink": "https://www.instagram.com/p/Dg7uRbmETVf/",
+      "posted_at": "2026-12-14T14:59:03Z",
+      "title": "Zodiacal light at Paranal"
+    },
     "mine:betelgeuse": {
       "folder": "posted/20261024074239-betelgeuse",
       "media_id": "18203132392377863",
@@ -476,6 +483,7 @@
     "apod:2026-05-16": "third aurora/airglow from orbit in a week; too repetitive",
     "esahubble:heic1212b": "Pluto moons discovery frame: monochrome blue noise with a black stripe, not a showcase photo",
     "esahubble:heic1704c": "Supernova remnant soon after Crab; small composite",
+    "esahubble:heic2105b": "wide DSS field; crop misses AG Carinae, and Carina posted 12/8 (2026-12-12)",
     "esahubble:opo0224a": "Crab pulsar repeats \"Moving heart of the Crab Nebula\" (posted October)",
     "esahubble:opo0732a": "multi-panel image with text",
     "esahubble:opo1633a": "Composite illustration, mostly grey (Europa over pixel data), not a real colour photo",
@@ -498,7 +506,6 @@
     "noirlab:gemini1209a": "Single-wavelength speckle reconstruction of Pluto/Charon: two blurry false-colour blobs, effectively monochrome",
     "noirlab:noao-arct": "spectrum chart, not a photo",
     "noirlab:noao-n2158jacobstein": "Too many star clusters in a row (M9, Omega Centauri)",
-    "noirlab:noao-rosette": "Rosette already posted (his Seestar photo); source says this image is fuzzy and noisy",
-    "esahubble:heic2105b": "wide DSS field; crop misses AG Carinae, and Carina posted 12/8 (2026-12-12)"
+    "noirlab:noao-rosette": "Rosette already posted (his Seestar photo); source says this image is fuzzy and noisy"
   }
 }
