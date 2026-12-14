@@ -1,0 +1,64 @@
+[
+ {
+  "img": "image.jpg",
+  "grade": "leve",
+  "dur": 4.5,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "zoom": [
+   1.0,
+   1.12
+  ],
+  "text": "A Galáxia do Charuto, M82, vista de lado pelo James Webb.",
+  "credit": "NASA, ESA, CSA, A. Smercina, T. Williams, A. Pagan"
+ },
+ {
+  "img": "image.jpg",
+  "grade": "leve",
+  "dur": 4.5,
+  "focus": [
+   0.5,
+   0.48
+  ],
+  "zoom": [
+   1.05,
+   1.2
+  ],
+  "rot": -2,
+  "text": "No centro, uma explosão de estrelas novas.",
+  "credit": "NASA, ESA, CSA, A. Smercina, T. Williams, A. Pagan",
+  "callout": {
+   "at": [
+    0.5,
+    0.5
+   ],
+   "mag": 2.0,
+   "r": 0.18,
+   "start": 0.6,
+   "rings": true
+  }
+ },
+ {
+  "img": "image.jpg",
+  "grade": "leve",
+  "dur": 4.5,
+  "focus": [
+   0.5,
+   0.22
+  ],
+  "zoom": [
+   1.2,
+   1.35
+  ],
+  "text": "A poeira laranja é soprada para fora do disco.",
+  "credit": "NASA, ESA, CSA, A. Smercina, T. Williams, A. Pagan"
+ },
+ {
+  "card": true,
+  "dur": 4.5,
+  "text": "Porque o nosso Deus é fogo consumidor.",
+  "sub": "Hebreus 12:29 · @fourthday_"
+ }
+]

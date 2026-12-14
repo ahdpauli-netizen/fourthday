@@ -1,0 +1,14 @@
+{
+  "key": "carousel:2026-12-15-viagem",
+  "source": "mixed",
+  "title": "Carrossel: do Sol ao universo distante",
+  "slides": [
+    "noirlab:noao-04744",
+    "apod:2026-06-06",
+    "noirlab:noao-n6894block",
+    "eso:eso0940a",
+    "esawebb:weic2403n",
+    "nasa:PIA20063"
+  ],
+  "credit": "NOIRLab/NSF/AURA; NASA/JHUAPL/SwRI; KPNO/NOIRLab/NSF/AURA/D. Niksch/A. Block; ESO/Y. Beletsky; NASA, ESA, CSA, STScI, J. Lee, T. Williams, PHANGS; NASA/CXC/Univ. of Missouri/M. Brodwin et al., NASA/STScI, JPL/Caltech"
+}
