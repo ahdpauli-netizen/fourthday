@@ -1,0 +1,21 @@
+{
+  "key": "esahubble:potw1914a",
+  "source": "ESA/Hubble",
+  "image_url": "https://cdn.esahubble.org/archives/images/large/potw1914a.jpg",
+  "title": "Blue rejuvenation",
+  "description": "Globular clusters are inherently beautiful objects, but the subject of this NASA/ESA Hubble Space Telescope image, Messier 3, is commonly acknowledged to be one of the most beautiful of them all. \n\nContaining an incredible half a million stars, this eight-billion-year-old cosmic bauble is one of the largest and brightest globular clusters ever discovered. However, what makes Messier 3 extra special is its unusually large population of variable stars — stars that fluctuate in brightness over time. New variable stars continue to be discovered in this sparkling stellar nest to this day, but so far we know of 274, the highest number found in any globular cluster by far. At least 170 of these are of a special variety called RR Lyrae variables, which pulse with a period directly related to their intrinsic brightness. If astronomers know how bright a star truly is based on its mass and classification, and they know how bright it appears to be from our viewpoint here on Earth, they can thus work out its distance from us. For this reason, RR Lyrae stars are known as standard candles — objects of known luminosity whose distance and position can be used to help us understand more about vast celestial distances and the scale of the cosmos.\n\nMessier 3 also contains a relatively high number of so-called blue stragglers, which are shown quite clearly in this Hubble image. These are blue main sequence stars that appear to be young because they are bluer and more luminous than other stars in the cluster. As all stars in globular clusters are believed to have formed together and thus be roughly the same age. Only a difference in mass can give these stars a different colour: a red, old star can appear bluer when it acquires more mass, for instance stripping it from a nearby star. The extra mass changes it into a bluer star, which makes us think it is younger than it really is.",
+  "credit": "ESA/Hubble & NASA, G. Piotto et al.",
+  "alt_text": "",
+  "distance": "34000 light years",
+  "name": "Messier 3",
+  "constellation": "Canes Venatici",
+  "type": "Observation",
+  "category": "Star Clusters",
+  "page_url": "https://esahubble.org/images/potw1914a/",
+  "colourfulness": 15.0,
+  "original_size": [
+    4209,
+    3680
+  ],
+  "prepared_at": "2026-12-14T20:22:42Z"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "esawebb:weic2612b",
+  "source": "ESA/Webb",
+  "image_url": "https://cdn.esawebb.org/archives/images/large/weic2612b.jpg",
+  "title": "The Cigar Galaxy: M82 (Webb NIRCam image)",
+  "description": "The NASA/ESA/CSA James Webb Space Telescope recently observed edge-on starburst galaxy Messier 82 (M82), nicknamed the Cigar Galaxy. Webb’s near-infrared-light view is a snapshot in time, revealing a scene that has been evolving over a couple hundred million years. In near-infrared light, astronomers can see the galaxy’s distended disc structure and millions of individual stars (approximately 16.5 million) for the first time.\n\nWebb’s imaging survey of the galaxy is helping astronomers investigate the formation history of M82 and will also shed light on the current processes occurring within the starburst galaxy.",
+  "credit": "NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester). Image processing: A. Pagan (STScI).",
+  "alt_text": "Edge-on spiral starburst galaxy Messier 82 as imaged by Webb. Hourglass-shaped red-orange plumes of material are shooting outward from above and below a bright blue-white, disc-shaped centre. Messier 82 is set against the black background of space, which has many distant galaxies that appear as small white and orange spirals, ovals, and points of light. Toward the right of Messier 82 is a blue-white star with eight-pointed diffraction spikes that are characteristic of Webb.",
+  "distance": "12 million light years",
+  "name": "M82",
+  "constellation": "Ursa Major",
+  "type": "Observation",
+  "category": "Galaxies, NIRCam",
+  "page_url": "https://esawebb.org/images/weic2612b/",
+  "colourfulness": 27.3,
+  "original_size": [
+    15187,
+    10238
+  ],
+  "prepared_at": "2026-12-14T20:22:37Z"
+}
