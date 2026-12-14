@@ -1,0 +1,61 @@
+[
+ {
+  "img": "src-m45.jpg",
+  "dur": 4.5,
+  "focus": [
+   0.4,
+   0.45
+  ],
+  "zoom": [
+   1.0,
+   1.12
+  ],
+  "rot": -2,
+  "text": "Este brilho azul não vem das estrelas.",
+  "credit": "Plêiades (M45) · Foto: @fourthday_ · Seestar S50"
+ },
+ {
+  "img": "src-m45.jpg",
+  "dur": 5,
+  "focus": [
+   0.17,
+   0.47
+  ],
+  "zoom": [
+   1.1,
+   1.25
+  ],
+  "text": "É poeira no caminho do aglomerado, refletindo a luz delas.",
+  "credit": "Plêiades (M45) · Foto: @fourthday_ · Seestar S50",
+  "callout": {
+   "at": [
+    0.13,
+    0.48
+   ],
+   "mag": 1.8,
+   "r": 0.17,
+   "start": 0.6,
+   "rings": true
+  }
+ },
+ {
+  "img": "src-m45.jpg",
+  "dur": 4.5,
+  "focus": [
+   0.45,
+   0.45
+  ],
+  "zoom": [
+   1.25,
+   1.05
+  ],
+  "text": "O Sete-Estrelo, a 444 anos-luz.",
+  "credit": "Plêiades (M45) · Foto: @fourthday_ · Seestar S50"
+ },
+ {
+  "card": true,
+  "dur": 4.5,
+  "text": "Levantai ao alto os olhos e vede. Quem criou estas coisas?",
+  "sub": "Isaías 40:26 · @fourthday_"
+ }
+]

@@ -1,0 +1,85 @@
+[
+ {
+  "img": "src-ngc253.jpg",
+  "dur": 4.5,
+  "focus": [
+   0.54,
+   0.52
+  ],
+  "zoom": [
+   1.0,
+   1.15
+  ],
+  "rot": -2,
+  "text": "Duas galáxias. Nenhum telescópio espacial.",
+  "credit": "NGC 253 · Foto: @fourthday_ · Seestar S50"
+ },
+ {
+  "img": "src-ngc253.jpg",
+  "dur": 5,
+  "focus": [
+   0.54,
+   0.52
+  ],
+  "zoom": [
+   1.15,
+   1.3
+  ],
+  "text": "A Galáxia do Escultor, a 11 milhões de anos-luz.",
+  "credit": "NGC 253 · Foto: @fourthday_ · Seestar S50",
+  "callout": {
+   "at": [
+    0.54,
+    0.52
+   ],
+   "mag": 1.8,
+   "r": 0.18,
+   "start": 0.6,
+   "rings": true
+  }
+ },
+ {
+  "img": "src-ngc1097.jpg",
+  "dur": 5,
+  "focus": [
+   0.36,
+   0.5
+  ],
+  "zoom": [
+   1.05,
+   1.3
+  ],
+  "text": "NGC 1097, a 45 milhões de anos-luz.",
+  "credit": "NGC 1097 · Foto: @fourthday_ · Seestar S50",
+  "callout": {
+   "at": [
+    0.36,
+    0.5
+   ],
+   "mag": 2.0,
+   "r": 0.16,
+   "start": 0.6,
+   "rings": true
+  }
+ },
+ {
+  "img": "src-ngc1097.jpg",
+  "dur": 4,
+  "focus": [
+   0.36,
+   0.5
+  ],
+  "zoom": [
+   1.3,
+   1.0
+  ],
+  "text": "Fotografadas com uma lente de 5 centímetros.",
+  "credit": "Seestar S50 · @fourthday_"
+ },
+ {
+  "card": true,
+  "dur": 5,
+  "text": "Quando contemplo os teus céus, obra dos teus dedos... que é o homem?",
+  "sub": "Salmos 8:3-4 · @fourthday_"
+ }
+]
