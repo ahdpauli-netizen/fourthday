@@ -667,7 +667,9 @@ def wait_container(container, tries=30):
 
 
 # Weekly plan (Adriano, 2026-12-14): Mon/Wed/Fri video (Reel), Tue carousel (~6 images), Thu single image.
-DAY_FORMAT = {1: "video", 2: "carousel", 3: "video", 4: "static", 5: "video"}
+# Adriano, 2026-12-14 evening: a Reel every weekday at 12h, a carousel Mon/Wed/Fri at 18h (Brasília).
+def slot_format(now):
+    return "video" if now.hour < 16 else "carousel"
 
 
 def item_format(d):
@@ -687,13 +689,17 @@ def cmd_publish(args):
         want = args.format
         if want == "auto":
             brt = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3)))
-            want = DAY_FORMAT.get(brt.isoweekday(), "static")
+            want = slot_format(brt)
         match = [i for i in items if item_format(i) == want]
         if match:
             d = match[0]
         else:
-            # Never skip a day: fall back to a single image, then to anything captioned.
-            fb = [i for i in items if item_format(i) == "static"] or items
+            # Never skip a slot: fall back to a single image; at 12h then to anything but a carousel.
+            fb = [i for i in items if item_format(i) == "static"]
+            if not fb and want == "video":
+                fb = [i for i in items if item_format(i) != "carousel"]
+            if not fb:
+                sys.exit("No captioned %s (or single image) in the queue; nothing to publish." % want)
             d = fb[0]
             print("::warning::No captioned %s in the queue; posting %s (%s) instead." % (want, d.name, item_format(d)))
     meta = json.loads((d / "meta.json").read_text())
