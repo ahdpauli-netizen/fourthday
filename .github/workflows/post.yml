@@ -8,15 +8,18 @@ on:
         description: "Dry run (show what would be posted, publish nothing)"
         type: boolean
         default: true
-  # Only Monday, Wednesday and Friday at 12h00 Brasília (15:00 UTC)
-  # (Adriano, 2026-10-25; replaces the 3-a-day weekday schedule).
+      format:
+        description: "auto = by weekday (Mon/Wed/Fri video, Tue carousel, Thu image); or video, carousel, static, any"
+        default: "auto"
+  # Monday to Friday at 12h00 Brasília (15:00 UTC) (Adriano, 2026-12-14;
+  # replaces Mon/Wed/Fri). Mon/Wed/Fri = video (Reel), Tue = carousel, Thu = single image.
   # GitHub starts scheduled runs 10-20 min late, so each cron fires 35 min
   # early and the "Wait for posting time" step sleeps until the exact time.
   schedule:
-    - cron: "25 14 * * 1,3,5"
+    - cron: "25 14 * * 1-5"
     # Backup: GitHub sometimes drops a scheduled run (it did on 2026-10-26).
     # This one posts only if nothing was posted today yet.
-    - cron: "5 15 * * 1,3,5"
+    - cron: "5 15 * * 1-5"
 
 permissions:
   contents: write
@@ -54,9 +57,9 @@ jobs:
           fi
           # GitHub sometimes fires the 12h schedule many hours late, even past midnight
           # (it posted at 22h45 on 2026-11-23 and at 01h47 on Tue 2026-12-01).
-          # Scheduled runs may only post on Mon/Wed/Fri between 11h and 15h Brasilia time.
+          # Scheduled runs may only post Monday to Friday between 11h and 15h Brasilia time.
           dow=$(TZ=America/Sao_Paulo date +%u)
-          if [ $hour -lt 11 ] || [ $hour -ge 15 ] || ! [[ "$dow" =~ ^[135]$ ]]; then
+          if [ $hour -lt 11 ] || [ $hour -ge 15 ] || ! [[ "$dow" =~ ^[1-5]$ ]]; then
             echo "::notice::Scheduled run fired outside the posting window (day $dow, $hour h BRT)"; echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
           for d in $SKIP_DATES $SKIP_SLOTS; do
@@ -88,7 +91,7 @@ jobs:
             python fourthday.py recent 2>&1 | sed "s/^/::warning::/" || true
           fi
           set +e
-          python fourthday.py publish $args 2>&1 | tee out.txt
+          python fourthday.py publish $args --format "${{ github.event.inputs.format || 'auto' }}" 2>&1 | tee out.txt
           rc=${PIPESTATUS[0]}
           # Surface the error as an annotation, which can be read without the full log.
           [ $rc -ne 0 ] && echo "::error::$(tail -c 900 out.txt | tr '\n' ' ')"

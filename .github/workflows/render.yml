@@ -1,0 +1,44 @@
+# Renders queue/<folder>/video.mp4 from queue/<folder>/roteiro.json (Reel in the @nasawebb style,
+# tools/estilo_webb.py) for every queued folder that has a roteiro but no video yet.
+name: Render videos
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fourthday-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter
+      - run: pip install numpy opencv-python-headless Pillow
+      - name: Render
+        run: |
+          set -e
+          ls /usr/share/fonts/opentype/inter/ | head
+          for r in queue/*/roteiro.json; do
+            [ -e "$r" ] || continue
+            d=$(dirname "$r")
+            [ -f "$d/video.mp4" ] && continue
+            echo "Rendering $d"
+            python tools/estilo_webb.py "$r" "$d/video.mp4" --size 1080x1920
+            ls -la "$d/video.mp4"
+          done
+      - name: Save to the repository
+        run: |
+          git config user.name "fourthday-bot"
+          git config user.email "fourthday-bot@users.noreply.github.com"
+          git add -A queue
+          git diff --cached --quiet && exit 0
+          git commit -m "Render videos"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

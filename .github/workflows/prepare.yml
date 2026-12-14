@@ -40,7 +40,7 @@ jobs:
       - name: Fill the queue
         env:
           NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
-        run: python fourthday.py prepare --count "${{ github.event.inputs.count || (github.event_name == 'schedule' && '6') || '1' }}" ${{ github.event.inputs.source && format('--source {0}', github.event.inputs.source) || '' }}
+        run: python fourthday.py prepare --count "${{ github.event.inputs.count || (github.event_name == 'schedule' && '10') || '1' }}" ${{ github.event.inputs.source && format('--source {0}', github.event.inputs.source) || '' }}
       - name: Preview the next post (dry run)
         run: python fourthday.py publish --dry-run || true
       - name: Save to the repository

@@ -666,31 +666,62 @@ def wait_container(container, tries=30):
     sys.exit("Media container not ready after 150 s")
 
 
+# Weekly plan (Adriano, 2026-12-14): Mon/Wed/Fri video (Reel), Tue carousel (~6 images), Thu single image.
+DAY_FORMAT = {1: "video", 2: "carousel", 3: "video", 4: "static", 5: "video"}
+
+
+def item_format(d):
+    if (d / "video.mp4").exists():
+        return "video"
+    if any(d.glob("image-[0-9]*")):
+        return "carousel"
+    return "static"
+
+
 def cmd_publish(args):
     items = [d for d in queue_items() if (d / "caption.txt").exists()]
     if not items:
         sys.exit("No queued item has a caption.txt yet; nothing to publish.")
     d = items[0]
+    if args.format != "any":
+        want = args.format
+        if want == "auto":
+            brt = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3)))
+            want = DAY_FORMAT.get(brt.isoweekday(), "static")
+        match = [i for i in items if item_format(i) == want]
+        if match:
+            d = match[0]
+        else:
+            # Never skip a day: fall back to a single image, then to anything captioned.
+            fb = [i for i in items if item_format(i) == "static"] or items
+            d = fb[0]
+            print("::warning::No captioned %s in the queue; posting %s (%s) instead." % (want, d.name, item_format(d)))
     meta = json.loads((d / "meta.json").read_text())
     caption = (d / "caption.txt").read_text().strip()
     if len(caption) > 2200:
         sys.exit("Caption is %d characters; Instagram allows 2200." % len(caption))
     if len(re.findall(r"#\w", caption)) > 30:
         sys.exit("Caption has more than 30 hashtags.")
-    # image.jpg first, then image-2.jpg, image-3.jpg ... (up to 10) for a carousel
-    # image.jpg first, then image-2.jpg / image-2.mp4, image-3 ... (up to 10) for a carousel
-    files = [d / "image.jpg"] + sorted((p for p in d.glob("image-[0-9]*") if p.suffix in (".jpg", ".mp4")),
-                                       key=lambda p: int(p.stem.split("-")[1]))
+    if (d / "video.mp4").exists():
+        files = [d / "video.mp4"]
+    else:
+        # image.jpg first, then image-2.jpg / image-2.mp4, image-3 ... (up to 10) for a carousel
+        files = [d / "image.jpg"] + sorted((p for p in d.glob("image-[0-9]*") if p.suffix in (".jpg", ".mp4")),
+                                           key=lambda p: int(p.stem.split("-")[1]))
     urls = [raw_url(f) for f in files[:10]]
-    log("item:    %s\nimages:  %s\nchars:   %d" % (d.name, "\n         ".join(urls), len(caption)))
+    log("item:    %s (%s)\nfiles:   %s\nchars:   %d" % (d.name, item_format(d), "\n         ".join(urls), len(caption)))
     if args.dry_run:
         print("DRY RUN, nothing published.\n\n" + caption)
         return
     for url in urls:
         head = session.head(url, timeout=30)
         if head.status_code != 200:
-            sys.exit("Image URL is not public yet (%s): %s" % (head.status_code, url))
-    if len(urls) == 1:
+            sys.exit("File URL is not public yet (%s): %s" % (head.status_code, url))
+    if urls[0].endswith("/video.mp4"):
+        container = ig("POST", "%s/media" % IG_USER_ID, media_type="REELS", video_url=urls[0],
+                       caption=caption, share_to_feed="true")["id"]
+        wait_container(container, tries=120)
+    elif len(urls) == 1:
         container = ig("POST", "%s/media" % IG_USER_ID, image_url=urls[0], caption=caption)["id"]
     else:
         children = []
@@ -863,6 +894,7 @@ def main():
     pp.add_argument("--source", help="only this source, e.g. apod, nasa, esawebb, esahubble, eso, noirlab")
     pb = sub.add_parser("publish")
     pb.add_argument("--dry-run", action="store_true")
+    pb.add_argument("--format", default="any", help="auto (by weekday), video, carousel, static or any (oldest)")
     pc = sub.add_parser("carousel")
     pc.add_argument("folder", help="queue/<folder> to add a black-and-white 2nd slide to")
     sub.add_parser("selftest")

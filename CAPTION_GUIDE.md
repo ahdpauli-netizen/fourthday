@@ -3,6 +3,42 @@
 Every queued image (`queue/<folder>/`) needs a `caption.txt` before it can be posted.
 `meta.json` beside it has the source title, description, credit and link.
 
+## Weekly plan and caption format (Adriano, 2026-12-14) — THIS WINS over everything below
+
+**Posts Monday to Friday at 12h Brasília.** The publisher picks today's format by weekday:
+- **Mon, Wed, Fri: video (Reel)**: a queue folder with `roteiro.json`; the "Render videos" workflow turns it into `video.mp4` (tools/estilo_webb.py, 1080x1920, @nasawebb style).
+- **Tue: carousel of about 6 images**: one folder with `image.jpg` + `image-2.jpg` … `image-6.jpg`, one theme.
+- **Thu: single image**: `image.jpg` only.
+If today's format is missing, a single image is posted instead (never skip a day).
+
+**Caption = science, curiosity, ONE Bible verse with no explanation, then English.**
+No opening reflection line, no 🙏 application, no explaining what the verse means. The verse must relate to the image (light, stars, heavens, fire, creation, seeing, darkness and light, etc.) and stand on its own. Whole Bible, varied books; no repeat of a verse within ~2 weeks (`git log --all -S"<ref>"`).
+
+```
+🔭 <Nome do objeto>
+<1–2 frases: o que é e o que se vê.>
+✨ Curiosidade: <um fato marcante.>
+📏 Distância: <valor> anos-luz
+📷 Crédito: <crédito completo>
+
+📖 "<versículo, ARA>" <Ref>
+
+🇺🇸 <Object name>
+<Same 1–2 sentences.>
+✨ Fun fact: <same fact.>
+📏 Distance: <value> light-years
+📷 Credit: <full credit>
+
+📖 "<verse in English>" <Ref>
+
+#hashtags (15–20)
+```
+Carousel: the description and curiosity cover the theme; list the slides in one short line ("➡️ Deslize: …").
+Video: same caption; `roteiro.json` scenes are short factual phrases (one per scene, PT), 3–4 photo scenes of the same image (zoom/focus/callout) and a final `card` with the verse text and `"sub": "<Ref> · @fourthday_"`. Image path in the roteiro is `"img": "image.jpg"`, `"grade": "leve"`. Keep ~18 s.
+
+---
+Older rules below still apply where they do not conflict (no ages, no B&W, credits, length ≤ 2,200).
+
 ## Shape
 
 ```
