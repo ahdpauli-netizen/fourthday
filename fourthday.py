@@ -700,8 +700,14 @@ def cmd_publish(args):
     caption = (d / "caption.txt").read_text().strip()
     if len(caption) > 2200:
         sys.exit("Caption is %d characters; Instagram allows 2200." % len(caption))
-    if len(re.findall(r"#\w", caption)) > 30:
-        sys.exit("Caption has more than 30 hashtags.")
+    # Instagram allows only 5 hashtags per post since Dec 2025 (more get stripped or block
+    # the post). Keep the first 5 and drop the rest.
+    tags = re.findall(r"#\w+", caption)
+    if len(tags) > 5:
+        print("::warning::Caption has %d hashtags; keeping the first 5." % len(tags))
+        for t in tags[5:]:
+            caption = re.sub(r"[ \t]*%s\b" % re.escape(t), "", caption, count=1)
+        caption = caption.strip()
     if (d / "video.mp4").exists():
         files = [d / "video.mp4"]
     else:
@@ -718,8 +724,19 @@ def cmd_publish(args):
         if head.status_code != 200:
             sys.exit("File URL is not public yet (%s): %s" % (head.status_code, url))
     if urls[0].endswith("/video.mp4"):
-        container = ig("POST", "%s/media" % IG_USER_ID, media_type="REELS", video_url=urls[0],
-                       caption=caption, share_to_feed="true")["id"]
+        reel = dict(media_type="REELS", video_url=urls[0], caption=caption, share_to_feed="true")
+        # Trial Reel (TRIAL_REELS=1): shown to non-followers first; Instagram moves it to the
+        # profile and followers by itself if it performs well (SS_PERFORMANCE).
+        container = None
+        if os.environ.get("TRIAL_REELS") == "1":
+            try:
+                container = ig("POST", "%s/media" % IG_USER_ID, trial_params=json.dumps(
+                    {"graduation_strategy": "SS_PERFORMANCE"}), **reel)["id"]
+                print("Trial Reel (non-followers first).")
+            except SystemExit as e:
+                print("::warning::Trial Reel refused (%s); posting a normal Reel." % e)
+        if container is None:
+            container = ig("POST", "%s/media" % IG_USER_ID, **reel)["id"]
         wait_container(container, tries=120)
     elif len(urls) == 1:
         container = ig("POST", "%s/media" % IG_USER_ID, image_url=urls[0], caption=caption)["id"]

@@ -82,6 +82,8 @@ jobs:
         if: steps.gate.outputs.skip != 'true'
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          # Reels go out as Trial Reels (non-followers first, graduate by performance). "0" turns it off.
+          TRIAL_REELS: "1"
           PUBLISH_BRANCH: ${{ github.ref_name }}
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.dry_run }}" = "false" ]; then

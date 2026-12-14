@@ -2,7 +2,7 @@
  {
   "img": "image.jpg",
   "grade": "leve",
-  "dur": 4.5,
+  "dur": 3.5,
   "focus": [
    0.5,
    0.5
@@ -11,7 +11,7 @@
    1.0,
    1.12
   ],
-  "text": "A Galáxia do Charuto, M82, vista de lado pelo James Webb.",
+  "text": "Esta galáxia faz estrelas 10 vezes mais rápido que a nossa.",
   "credit": "NASA, ESA, CSA, A. Smercina, T. Williams, A. Pagan"
  },
  {
@@ -27,7 +27,7 @@
    1.2
   ],
   "rot": -2,
-  "text": "No centro, uma explosão de estrelas novas.",
+  "text": "É a Galáxia do Charuto, M82, vista pelo James Webb.",
   "credit": "NASA, ESA, CSA, A. Smercina, T. Williams, A. Pagan",
   "callout": {
    "at": [

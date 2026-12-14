@@ -1,6 +1,7 @@
 """Reel no estilo do @nasawebb a partir de fotos reais (Seestar ou NASA/ESA).
 
-Uso:  python3 estilo_webb.py roteiro.json saida.mp4 [--size 1080x1920] [--stills pasta]
+Uso:  python3 estilo_webb.py roteiro.json saida.mp4 [--size 1080x1920] [--stills pasta] [--mute]
+(Por padrão o vídeo sai com uma trilha ambiente original, gerada pelo ffmpeg.)
 
 O roteiro é uma lista de cenas (JSON). Cada cena:
   img       caminho da foto
@@ -30,6 +31,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('roteiro'); ap.add_argument('out')
 ap.add_argument('--size', default='1080x1920'); ap.add_argument('--stills')
 ap.add_argument('--preview', action='store_true', help='só salva um quadro por cena (rápido)')
+ap.add_argument('--mute', action='store_true', help='sem trilha (padrão: trilha ambiente gerada aqui, original)')
 a = ap.parse_args()
 W, H = map(int, a.size.split('x'))
 base_dir = os.path.dirname(os.path.abspath(a.roteiro))
@@ -208,7 +210,22 @@ def wipe(A, B, u):
 S = [Scene(c) for c in scenes]
 starts = np.cumsum([0] + [s.dur - T for s in S[:-1]])
 total = starts[-1] + S[-1].dur
+def pad_args(d):
+    """Trilha ambiente original (acordes graves que respiram + ruído marrom + eco), gerada
+    pelo ffmpeg: Reels mudos rendem menos, e a API não deixa usar música do Instagram."""
+    def ch(fs, ph):
+        return '+'.join('%.3f*sin(2*PI*%.2f*t+%d)*(0.55+0.45*sin(2*PI*%.3f*t+%d))' % (amp, f, i + ph, lfo, i * 2 + ph)
+                        for i, (amp, f, lfo) in enumerate(zip((.10, .07, .05, .035, .02), fs, (.06, .045, .08, .033, .11))))
+    L, R = ch((55, 82.41, 110, 164.81, 246.94), 0), ch((55.2, 82.6, 110.3, 165.1, 247.3), 1)
+    fx = (f'[1]lowpass=f=300,volume=0.35,pan=stereo|c0=c0|c1=c0[n];[2][n]amix=inputs=2:normalize=0,'
+          f'aecho=0.8:0.7:120|260:0.35|0.25,afade=t=in:d=2,afade=t=out:st={max(d - 3, 0):.2f}:d=3,'
+          f'loudnorm=I=-20:TP=-2[a]')
+    return ['-f', 'lavfi', '-i', f'anoisesrc=color=brown:amplitude=0.25:d={d:.2f}:r=48000',
+            '-f', 'lavfi', '-i', f"aevalsrc='{L}|{R}':s=48000:d={d:.2f}",
+            '-filter_complex', fx, '-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '160k', '-shortest']
+
 cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+       *([] if a.mute else pad_args(total)),
        '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', a.out]
 ff = None if a.preview else subprocess.Popen(cmd, stdin=subprocess.PIPE)
 if a.preview: a.stills = a.stills or a.out
