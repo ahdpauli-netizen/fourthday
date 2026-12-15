@@ -1,0 +1,21 @@
+{
+  "key": "eso:potw1742a",
+  "source": "ESO",
+  "image_url": "https://cdn.eso.org/images/large/potw1742a.jpg",
+  "title": "Caught in a Dust Trap",
+  "description": "This image from the Atacama Large Millimeter/submillimeter Array (ALMA) shows V1247 Orionis, a young, hot star surrounded by a dynamic ring of gas and dust, known as a circumstellar disc. This disc can be seen here in two parts: a clearly defined central ring of matter and a more delicate crescent structure located further out.\nThe region between the ring and crescent, visible as a dark strip, is thought to be caused by a young planet carving its way through the disc. As the planet orbits around its parent star, its motion creates areas of high pressure on either side of its path, similar to how a ship creates bow waves as it cuts through water. These areas of high pressure could become protective barriers around sites of planet formation; dust particles are trapped within them for millions of years, allowing them the time and space to clump together and grow.\nThe exquisite resolution of ALMA allows astronomers to study the intricate structure of such a dust trapping vortex for the first time. The image reveals not only the crescent-shaped dust trap at the outer edge of the dark strip, but also regions of excess dust within the ring, possibly indicating a second dust trap that formed inside of the potential planet’s orbit. This confirms the predictions of earlier computer simulations.\nDust trapping is one potential solution to a major stumbling block in current theories of how planets form, which predicts that particles should drift into the central star and be destroyed before they have time to grow to planetesimal sizes (the radial drift problem).\nLinksScience paper",
+  "credit": "ALMA (ESO/NAOJ/NRAO)/S. Kraus (University of Exeter, UK)",
+  "alt_text": "",
+  "distance": "",
+  "name": "V1247 Orionis",
+  "constellation": "Orion",
+  "type": "Observation",
+  "category": "Stars",
+  "page_url": "https://www.eso.org/public/images/potw1742a/",
+  "colourfulness": 109.3,
+  "original_size": [
+    2000,
+    2000
+  ],
+  "prepared_at": "2026-12-15T03:34:22Z"
+}
