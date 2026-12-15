@@ -620,11 +620,13 @@
     "views": 0
   },
   "2026-12-15": {
-    "accounts_engaged": 0,
+    "accounts_engaged": 10,
     "followers": 64,
     "media_count": 72,
-    "reach": 0,
-    "total_interactions": 0,
-    "views": 0
+    "reach": 39,
+    "reach_follower": 6,
+    "reach_non_follower": 33,
+    "total_interactions": 13,
+    "views": 91
   }
 }
