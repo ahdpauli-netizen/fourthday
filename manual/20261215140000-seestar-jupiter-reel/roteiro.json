@@ -1,0 +1,76 @@
+[
+ {
+  "img": "src-jupiter.jpg",
+  "crop": [
+   0,
+   130
+  ],
+  "denoise": true,
+  "dur": 3.5,
+  "focus": [
+   0.446,
+   0.515
+  ],
+  "zoom": [
+   1.0,
+   1.15
+  ],
+  "text": "Os pontinhos em volta não são estrelas.",
+  "credit": "Júpiter · Foto: @fourthday_ · Seestar S50"
+ },
+ {
+  "img": "src-jupiter.jpg",
+  "crop": [
+   0,
+   130
+  ],
+  "denoise": true,
+  "dur": 4.5,
+  "focus": [
+   0.446,
+   0.515
+  ],
+  "zoom": [
+   1.15,
+   1.3
+  ],
+  "rot": -2,
+  "text": "É Júpiter, fotografado daqui com um telescópio pequeno.",
+  "credit": "Júpiter · Foto: @fourthday_ · Seestar S50"
+ },
+ {
+  "img": "src-jupiter.jpg",
+  "crop": [
+   0,
+   130
+  ],
+  "denoise": true,
+  "dur": 5,
+  "focus": [
+   0.52,
+   0.54
+  ],
+  "zoom": [
+   1.25,
+   1.35
+  ],
+  "text": "E estes são luas dele. Dá para ver quatro.",
+  "credit": "Júpiter · Foto: @fourthday_ · Seestar S50",
+  "callout": {
+   "at": [
+    0.572,
+    0.5
+   ],
+   "mag": 1.7,
+   "r": 0.2,
+   "start": 0.6,
+   "rings": true
+  }
+ },
+ {
+  "card": true,
+  "dur": 4.5,
+  "text": "A lua e as estrelas para presidirem a noite.",
+  "sub": "Salmos 136:9 · @fourthday_"
+ }
+]

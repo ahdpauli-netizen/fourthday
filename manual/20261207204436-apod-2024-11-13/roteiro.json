@@ -1,0 +1,64 @@
+[
+ {
+  "img": "image.jpg",
+  "grade": "leve",
+  "dur": 3.5,
+  "focus": [
+   0.6,
+   0.5
+  ],
+  "zoom": [
+   1.0,
+   1.12
+  ],
+  "text": "Uma galáxia com o dobro do tamanho da Via Láctea.",
+  "credit": "NASA, ESA, CSA, Janice Lee (NOIRLab), A. Pagan (STScI)"
+ },
+ {
+  "img": "image.jpg",
+  "grade": "leve",
+  "dur": 4.5,
+  "focus": [
+   0.67,
+   0.6
+  ],
+  "zoom": [
+   1.08,
+   1.22
+  ],
+  "rot": -2,
+  "text": "NGC 1365, vista pelo James Webb no infravermelho.",
+  "credit": "NASA, ESA, CSA, Janice Lee (NOIRLab), A. Pagan (STScI)"
+ },
+ {
+  "img": "image.jpg",
+  "grade": "leve",
+  "dur": 5,
+  "focus": [
+   0.67,
+   0.6
+  ],
+  "zoom": [
+   1.2,
+   1.32
+  ],
+  "text": "A barra central leva gás até um buraco negro no núcleo.",
+  "credit": "NASA, ESA, CSA, Janice Lee (NOIRLab), A. Pagan (STScI)",
+  "callout": {
+   "at": [
+    0.67,
+    0.61
+   ],
+   "mag": 1.8,
+   "r": 0.17,
+   "start": 0.6,
+   "rings": true
+  }
+ },
+ {
+  "card": true,
+  "dur": 4.5,
+  "text": "Os céus por sua palavra se fizeram.",
+  "sub": "Salmos 33:6 · @fourthday_"
+ }
+]
