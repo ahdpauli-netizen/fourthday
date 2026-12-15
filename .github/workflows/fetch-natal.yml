@@ -1,0 +1,29 @@
+name: Fetch Christmas carousel sources
+on:
+  push:
+    branches: [claude/project-thread-plnn0k]
+    paths: [natal/ids.txt]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download originals from the NASA Image Library
+        run: |
+          mkdir -p natal/src
+          while read id; do
+            [ -z "$id" ] && continue
+            url=$(curl -s "https://images-api.nasa.gov/asset/$id" | python3 -c "import json,sys;h=[i['href'] for i in json.load(sys.stdin)['collection']['items']];o=[x for x in h if '~orig' in x and x.lower().endswith(('.jpg','.jpeg','.png','.tif'))];l=[x for x in h if '~large' in x];print((o or l)[0])")
+            curl -sL "${url// /%20}" -o "natal/src/$id.${url##*.}"
+            curl -s "https://images-api.nasa.gov/search?nasa_id=$id" > "natal/src/$id.json"
+            ls -la natal/src/$id.*
+          done < natal/ids.txt
+      - name: Commit
+        run: |
+          git config user.name "fourthday-bot"
+          git config user.email "fourthday-bot@users.noreply.github.com"
+          git add natal/src
+          git commit -m "Christmas carousel sources"
+          git push origin HEAD:claude/project-thread-plnn0k
