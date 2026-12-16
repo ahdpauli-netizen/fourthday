@@ -3,6 +3,15 @@
 Every queued image (`queue/<folder>/`) needs a `caption.txt` before it can be posted.
 `meta.json` beside it has the source title, description, credit and link.
 
+## Standing rules from Adriano (2026-12-16)
+
+- **Never share to Facebook.** Every @fourthday_ post goes to Instagram only. Automatic sharing to
+  Facebook was turned off on 2026-12-16; when scheduling by hand or in the browser, check it is off.
+- **His telescope is black**: any generated scene shows a black one.
+- **AI-scene Reels** (Flow scene + his real photo): read `reels-ia/README.md` before making or posting one.
+  They need the AI label, which `fourthday.py` does not send yet, so never put them in `queue/`.
+  First one: "Essa lente discorda" (Orion), scheduled in Instagram for 2026-12-16 20h.
+
 ## Growth rules (2026-12-14) — THESE WIN over everything below, including the weekly plan
 
 Reach was ~5 accounts per post (followers only). What reached non-followers: news (Roman first images, 158)
