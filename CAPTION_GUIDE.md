@@ -3,6 +3,25 @@
 Every queued image (`queue/<folder>/`) needs a `caption.txt` before it can be posted.
 `meta.json` beside it has the source title, description, credit and link.
 
+## Caption format and extra posts (Adriano approved 2026-12-16) — THIS WINS over every format below
+
+**Captions: at most 3 lines, Portuguese only** (no English block, no 🔭/✨/📏 lines):
+```
+<gancho, ≤ 12 palavras>            (carrossel: termina com "Deslize ➡️")
+<uma frase de ciência/curiosidade com o nome do objeto e a distância>. 📷 <crédito>
+📖 "<versículo ARA>" <Ref>
+
+#tag1 #tag2 #tag3 #tag4 #fourthday
+```
+Credit always stays (agency credit, or "📷 Foto: @fourthday_ · Seestar S50"). Verse with no explanation; no repeat within ~2 weeks.
+
+**Extra formats (trial for 4 weeks from 2026-12-16):**
+- **1 sky alert per week ("aviso do céu")**: something people can see this week with the naked eye or binoculars,
+  with the date and time in Brasília and where to look; use Adriano's own photo when possible. Goes in a Mon/Wed/Fri 18h slot.
+- **1 sky calendar at the start of each month**: carousel with the month's main sky events and dates (Brasília).
+- **2 AI-scene Reels per week** (Flow scene + his real photo, see `reels-ia/README.md`); never in `queue/`.
+  Cut the format if they do not double the median of 180 views after 4 weeks.
+
 ## Standing rules from Adriano (2026-12-16)
 
 - **Never share to Facebook.** Every @fourthday_ post goes to Instagram only. Automatic sharing to
