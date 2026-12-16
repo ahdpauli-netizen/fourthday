@@ -300,6 +300,13 @@
       "posted_at": "2026-10-26T15:28:45Z",
       "title": "Betelgeuse"
     },
+    "mine:carrossel-ceu-do-sul-1": {
+      "folder": "posted/20261215000000-seestar-ceu-do-sul-carrossel",
+      "media_id": "17987552463140908",
+      "permalink": "https://www.instagram.com/p/DhBhPPaCaCo/",
+      "posted_at": "2026-12-16T21:00:31Z",
+      "title": "Southern sky carousel (Seestar)"
+    },
     "mine:ic2944": {
       "folder": "posted/20261019075438-ic2944",
       "media_id": "18118163615064048",
@@ -484,6 +491,7 @@
     }
   },
   "rejected": {
+    "apod:2024-11-13": "Reel handed to Adriano to post by hand with Instagram music on 2026-12-23 (manual/)",
     "apod:2025-07-07": "Orbit diagram of comet 3I/ATLAS, not a photo",
     "apod:2025-11-05": "Too many spiral galaxies in a row (NGC 253, NGC 3621, NGC 1097)",
     "apod:2025-12-02": "Spiral galaxy right after M74",
@@ -495,6 +503,7 @@
     "esahubble:opo0224a": "Crab pulsar repeats \"Moving heart of the Crab Nebula\" (posted October)",
     "esahubble:opo0732a": "multi-panel image with text",
     "esahubble:opo1633a": "Composite illustration, mostly grey (Europa over pixel data), not a real colour photo",
+    "esahubble:opo9904e": "black mosaic edges (not a clean 4:5 photo); explosion date would need a year in the caption",
     "esahubble:opo9930a": "Not a real photo: graphic with text panels",
     "esawebb:jupiter-hi-res-atmo": "Single-filter (near B&W) Jupiter; Jupiter already posted 16/10 and his own Jupiter is queued",
     "esawebb:potm2608c": "Another galaxy in a row; weaker crop",
@@ -506,10 +515,14 @@
     "esawebb:weic2419b": "blurry NIRSpec data mosaic with jagged edges, not a real photo (2026-12-05)",
     "esawebb:weic2602a": "Uranus again, too soon after Webb Uranus posted 2026-10-11",
     "esawebb:weic2611a": "Another star cluster right after M9 and Omega Centauri",
+    "esawebb:weic2612b": "Reel handed to Adriano to post by hand with Instagram music on 2026-12-16 (manual/)",
     "eso:eso0902c": "NGC 253 is in Adriano's own photo pool (mine/12-ngc253)",
     "eso:eso0940a": "used as a slide in carousel:2026-12-15-viagem",
+    "mine:reel-galaxias-1": "Reel handed to Adriano to post by hand with Instagram music on 2026-12-18 (manual/)",
+    "mine:reel-jupiter-1": "Reel handed to Adriano to post by hand with Instagram music on 2026-12-21 (manual/)",
     "nasa:0401554": "Supernova remnant right after the Crab Nebula post (2026-10-19)",
     "nasa:GSFC_20171208_Archive_e001964": "Event photo of a boy at a telescope, not an astronomical image",
+    "nasa:GSFC_20171208_Archive_e002107": "composite illustration with false-colour data, not a real photo",
     "nasa:NHQ202207120010": "Photo of a screen at a press event, not an astro photo; Carina also posted by hand 2026-10-29",
     "nasa:PIA20063": "used as a slide in carousel:2026-12-15-viagem",
     "nasa:PIA21780": "Jupiter again, ESO Jupiter posted 2026-10-16",
@@ -519,12 +532,6 @@
     "noirlab:noao-arct": "spectrum chart, not a photo",
     "noirlab:noao-n2158jacobstein": "Too many star clusters in a row (M9, Omega Centauri)",
     "noirlab:noao-n6894block": "used as a slide in carousel:2026-12-15-viagem",
-    "noirlab:noao-rosette": "Rosette already posted (his Seestar photo); source says this image is fuzzy and noisy",
-    "esawebb:weic2612b": "Reel handed to Adriano to post by hand with Instagram music on 2026-12-16 (manual/)",
-    "mine:reel-galaxias-1": "Reel handed to Adriano to post by hand with Instagram music on 2026-12-18 (manual/)",
-    "esahubble:opo9904e": "black mosaic edges (not a clean 4:5 photo); explosion date would need a year in the caption",
-    "mine:reel-jupiter-1": "Reel handed to Adriano to post by hand with Instagram music on 2026-12-21 (manual/)",
-    "apod:2024-11-13": "Reel handed to Adriano to post by hand with Instagram music on 2026-12-23 (manual/)",
-    "nasa:GSFC_20171208_Archive_e002107": "composite illustration with false-colour data, not a real photo"
+    "noirlab:noao-rosette": "Rosette already posted (his Seestar photo); source says this image is fuzzy and noisy"
   }
 }
