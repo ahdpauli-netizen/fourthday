@@ -648,5 +648,15 @@
     "reach_non_follower": 273,
     "total_interactions": 37,
     "views": 390
+  },
+  "2026-12-18": {
+    "accounts_engaged": 2,
+    "followers": 67,
+    "media_count": 76,
+    "reach": 12,
+    "reach_follower": 2,
+    "reach_non_follower": 10,
+    "total_interactions": 3,
+    "views": 12
   }
 }
