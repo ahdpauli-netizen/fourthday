@@ -16,7 +16,7 @@ O roteiro é uma lista de cenas (JSON). Cada cena:
   callout   {"at": [x, y], "mag": 4, "r": 0.17, "start": 0.5, "rings": false,
              "realce": false (contraste local no detalhe), "gamma": 1.0 (>1 escurece)}
             lupa: marcador no ponto, linha sobe e abre um balão com o detalhe ampliado
-  card      true = cena de fundo preto só com texto (fecho), "sub" = linha menor
+  card      true = cena de fundo preto só com texto (fecho), "sub" = linha menor, "cta" = convite em laranja embaixo (ex.: siga para mais vídeos)
 Entre as cenas: transição de borrão vertical (a imagem nova escorre de cima).
 """
 import sys, json, os, subprocess, argparse, numpy as np, cv2
@@ -114,6 +114,7 @@ class Scene:
         big = int(W * .062)
         s.txt = text_layer(c['text'], big if not c.get('card') else int(W * .07), FB, W * .84) if c.get('text') else None
         s.sub = text_layer(c['sub'], int(W * .038), FR, W * .8, (230, 230, 230)) if c.get('sub') else None
+        s.cta = text_layer(c['cta'], int(W * .046), FB, W * .8, (255, 170, 60)) if c.get('cta') else None
         s.cred = text_layer(c['credit'], int(W * .024), FR, W * .86, (200, 200, 200)) if c.get('credit') else None
 
     def M(s, z, ang):
@@ -137,6 +138,7 @@ class Scene:
         ty = H * (.47 if c.get('card') else s.ty)
         if s.txt: paste(fr, s.txt, ty, al)
         if s.sub: paste(fr, s.sub, ty + s.txt[0].shape[0] * .5 + H * .05, clip((t - T - .5) / .5))
+        if s.cta: paste(fr, s.cta, H * .70, clip((t - T - 1.2) / .5))
         if s.cred: paste(fr, s.cred, ty + (s.txt[0].shape[0] * .5 if s.txt else 0) + H * .03, al * .8)
         return fr
 

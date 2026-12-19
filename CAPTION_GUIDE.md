@@ -15,6 +15,13 @@ Every queued image (`queue/<folder>/`) needs a `caption.txt` before it can be po
 ```
 Credit always stays (agency credit, or "📷 Foto: @fourthday_ · Seestar S50"). Verse with no explanation; no repeat within ~2 weeks.
 
+**Reels also invite people to follow (Adriano, 2026-12-19):** his Reels reached hundreds of non-followers but won no
+followers. Every Reel (automatic in `queue/` and manual packages in `manual/`) gets:
+- a 4th caption line right after the verse: `👉 Siga @fourthday_ para mais vídeos como este.`
+- on the final verse card in `roteiro.json`: `"cta": "Siga @fourthday_ para mais vídeos como este"` and `"dur": 5.5`
+  (tools/estilo_webb.py draws it in orange under the verse, 1.2 s after the card appears).
+Carousels and single photos keep the 3-line caption.
+
 **Extra formats (trial for 4 weeks from 2026-12-16):**
 - **1 sky alert per week ("aviso do céu")**: something people can see this week with the naked eye or binoculars,
   with the date and time in Brasília and where to look; use Adriano's own photo when possible. Goes in a Mon/Wed/Fri 18h slot.
