@@ -682,9 +682,10 @@
   "2026-12-21": {
     "accounts_engaged": 0,
     "followers": 66,
-    "media_count": 78,
-    "reach": 0,
+    "media_count": 79,
+    "reach": 1,
+    "reach_non_follower": 1,
     "total_interactions": 0,
-    "views": 0
+    "views": 1
   }
 }
