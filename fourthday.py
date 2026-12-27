@@ -682,6 +682,10 @@ def item_format(d):
 
 def cmd_publish(args):
     items = [d for d in queue_items() if (d / "caption.txt").exists()]
+    if args.folder:
+        # A one-off post outside the queue (e.g. especial/<folder>), Adriano's explicit request.
+        items = [ROOT / args.folder]
+        args.format = "any"
     if not items:
         sys.exit("No queued item has a caption.txt yet; nothing to publish.")
     d = items[0]
@@ -724,7 +728,9 @@ def cmd_publish(args):
         # image.jpg first, then image-2.jpg / image-2.mp4, image-3 ... (up to 10) for a carousel
         files = [d / "image.jpg"] + sorted((p for p in d.glob("image-[0-9]*") if p.suffix in (".jpg", ".mp4")),
                                            key=lambda p: int(p.stem.split("-")[1]))
-    urls = [raw_url(f) for f in files[:10]]
+    urls = [raw_url(f) for f in files[:args.max_items]]
+    if len(files) > args.max_items:
+        print("::warning::%d files; only the first %d are posted." % (len(files), args.max_items))
     log("item:    %s (%s)\nfiles:   %s\nchars:   %d" % (d.name, item_format(d), "\n         ".join(urls), len(caption)))
     if args.dry_run:
         print("DRY RUN, nothing published.\n\n" + caption)
@@ -763,6 +769,9 @@ def cmd_publish(args):
         container = ig("POST", "%s/media" % IG_USER_ID, media_type="CAROUSEL",
                        children=",".join(children), caption=caption)["id"]
     wait_container(container)
+    if args.check_only:
+        print("::notice::CHECK ONLY: Instagram accepted the container with %d item(s); nothing published." % len(urls))
+        return
     media_id = ig("POST", "%s/media_publish" % IG_USER_ID, creation_id=container)["id"]
     link = ig("GET", media_id, fields="permalink").get("permalink")
     POSTED.mkdir(exist_ok=True)
@@ -921,6 +930,9 @@ def main():
     pp.add_argument("--source", help="only this source, e.g. apod, nasa, esawebb, esahubble, eso, noirlab")
     pb = sub.add_parser("publish")
     pb.add_argument("--dry-run", action="store_true")
+    pb.add_argument("--folder", help="publish this folder (path from the repo root) instead of the queue")
+    pb.add_argument("--max-items", type=int, default=10, help="carousel items to post (Instagram allows up to 20)")
+    pb.add_argument("--check-only", action="store_true", help="build the Instagram container but do not publish")
     pb.add_argument("--format", default="any", help="auto (by weekday), video, carousel, static or any (oldest)")
     pc = sub.add_parser("carousel")
     pc.add_argument("folder", help="queue/<folder> to add a black-and-white 2nd slide to")

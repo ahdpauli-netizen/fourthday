@@ -1,0 +1,81 @@
+# One-off posts that live outside queue/ (especial/<folder>), each asked for by Adriano.
+# The automatic queue (post.yml) can stay disabled while these run.
+name: Post special
+
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "Folder from the repo root, e.g. especial/20261228-artemis-ii"
+        required: true
+      check_only:
+        description: "Only build the Instagram container (test), publish nothing"
+        type: boolean
+        default: true
+      max_items:
+        description: "Carousel items (Instagram allows up to 20)"
+        default: "20"
+  # Artemis II carousel: Mon 2026-12-28 at 12h00 Brasília (15:00 UTC). Fires 35 min early and
+  # waits; the backup cron posts only if the first did not. Gate below allows only that date, 11h-15h BRT.
+  schedule:
+    - cron: "25 14 28 12 *"
+    - cron: "5 15 28 12 *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fourthday-repo
+  cancel-in-progress: false
+
+env:
+  SCHEDULED_FOLDER: especial/20261228-artemis-ii
+  SCHEDULED_DATE: "2026-12-28"
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Gate
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then exit 0; fi
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          today=$(TZ=America/Sao_Paulo date +%F); hour=$(TZ=America/Sao_Paulo date +%-H)
+          if [ "$today" != "$SCHEDULED_DATE" ] || [ $hour -lt 11 ] || [ $hour -ge 15 ]; then
+            echo "::notice::Outside the window ($today $hour h BRT)"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if ! git cat-file -e "FETCH_HEAD:$SCHEDULED_FOLDER/caption.txt" 2>/dev/null; then
+            echo "::notice::$SCHEDULED_FOLDER already posted or missing"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git checkout -q FETCH_HEAD -- .
+          now=$(date -u +%s); t=$(date -u -d "today 15:00" +%s); w=$((t - now))
+          if [ $w -gt 0 ] && [ $w -le 3600 ]; then echo "Waiting ${w}s"; sleep $w; fi
+      - name: Publish
+        if: steps.gate.outputs.skip != 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PUBLISH_BRANCH: ${{ github.ref_name }}
+        run: |
+          folder="${{ github.event.inputs.folder || env.SCHEDULED_FOLDER }}"
+          max="${{ github.event.inputs.max_items || '20' }}"
+          args=""
+          if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ github.event.inputs.check_only }}" != "false" ]; then args="--check-only"; fi
+          set +e
+          python fourthday.py publish --folder "$folder" --max-items "$max" $args 2>&1 | tee out.txt
+          rc=${PIPESTATUS[0]}
+          [ $rc -ne 0 ] && echo "::error::$(tail -c 900 out.txt | tr '\n' ' ')"
+          exit $rc
+      - name: Save to the repository
+        if: steps.gate.outputs.skip != 'true'
+        run: |
+          git config user.name "fourthday-bot"
+          git config user.email "fourthday-bot@users.noreply.github.com"
+          git add -A especial posted history.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Posted special to Instagram"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
