@@ -293,6 +293,13 @@
       "posted_at": "2026-12-14T14:59:03Z",
       "title": "Zodiacal light at Paranal"
     },
+    "especial:artemis-ii-2026-12-28": {
+      "folder": "posted/20261228-artemis-ii",
+      "media_id": "18359249476248667",
+      "permalink": "https://www.instagram.com/p/Dhfyv0oIXBw/",
+      "posted_at": "2026-12-28T15:10:49Z",
+      "title": "Artemis II carousel (20 NASA photos)"
+    },
     "mine:betelgeuse": {
       "folder": "posted/20261024074239-betelgeuse",
       "media_id": "18203132392377863",
@@ -527,6 +534,7 @@
     "eso:eso0940a": "used as a slide in carousel:2026-12-15-viagem",
     "mine:reel-galaxias-1": "Reel handed to Adriano to post by hand with Instagram music on 2026-12-18 (manual/)",
     "mine:reel-jupiter-1": "Reel handed to Adriano to post by hand with Instagram music on 2026-12-21 (manual/)",
+    "mine:reel-luz-natal-1": "Reel handed to Adriano to post by hand with Instagram music on 2026-12-25 (manual/)",
     "nasa:0401554": "Supernova remnant right after the Crab Nebula post (2026-10-19)",
     "nasa:GSFC_20171208_Archive_e001964": "Event photo of a boy at a telescope, not an astronomical image",
     "nasa:GSFC_20171208_Archive_e002107": "composite illustration with false-colour data, not a real photo",
@@ -539,7 +547,6 @@
     "noirlab:noao-arct": "spectrum chart, not a photo",
     "noirlab:noao-n2158jacobstein": "Too many star clusters in a row (M9, Omega Centauri)",
     "noirlab:noao-n6894block": "used as a slide in carousel:2026-12-15-viagem",
-    "noirlab:noao-rosette": "Rosette already posted (his Seestar photo); source says this image is fuzzy and noisy",
-    "mine:reel-luz-natal-1": "Reel handed to Adriano to post by hand with Instagram music on 2026-12-25 (manual/)"
+    "noirlab:noao-rosette": "Rosette already posted (his Seestar photo); source says this image is fuzzy and noisy"
   }
 }
