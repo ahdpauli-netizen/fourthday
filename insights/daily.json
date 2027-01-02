@@ -795,5 +795,15 @@
     "reach": 0,
     "total_interactions": 0,
     "views": 0
+  },
+  "2027-01-02": {
+    "accounts_engaged": 34,
+    "followers": 118,
+    "media_count": 84,
+    "reach": 470,
+    "reach_follower": 16,
+    "reach_non_follower": 456,
+    "total_interactions": 38,
+    "views": 586
   }
 }
